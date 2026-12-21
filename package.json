@@ -1,0 +1,1 @@
+{"description":"Private payroll checks and auditor proof for AI treasury agents","exports":{".":"./src/index.js"},"files":["src","examples","deployment.json","SKILL.md","README.md"],"license":"MIT","main":"src/index.js","name":"sealed-treasury-agent","scripts":{"test":"node --test"},"type":"module","version":"0.3.0"}
