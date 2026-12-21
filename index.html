@@ -157,13 +157,13 @@ footer{border-top:1px solid var(--border);padding:32px 0;color:var(--muted)}
 <p>Published package: <span class="mono">@goodluckigweze/sealed-treasury-agent</span>. GitHub Packages needs a token, so the no-token route below installs the same code straight from the repo.</p>
 <div class="grid">
 <div class="card"><h3>Install and run locally</h3>
-<pre id="installCode">npm install github:Goodluckigweze/sealed-treasury-agent#clean-invoice
+<pre id="installCode">npm install github:Goodluckigweze/sealed-treasury-agent
 npx sealed-treasury payroll.csv --cap 4000
 npx sealed-treasury payroll.csv --cap 4000 --employee Amina --invoice payslip.svg</pre>
 <button class="btn ghost" data-copy="installCode" type="button">Copy install</button>
 <p style="margin-top:14px">Package page: <a href="https://github.com/users/Goodluckigweze/packages/npm/package/sealed-treasury-agent">GitHub Packages</a>. Releases: <a href="https://github.com/Goodluckigweze/sealed-treasury-agent/releases">releases with tarballs</a>.</p></div>
 <div class="card"><h3>Use it with Muse or another agent</h3>
-<pre id="promptCode">Install the package with: npm install github:Goodluckigweze/sealed-treasury-agent#clean-invoice
+<pre id="promptCode">Install the package with: npm install github:Goodluckigweze/sealed-treasury-agent
 Read my attached payroll CSV. Import runPayrollWorkflow, getRoleView, buildPayslipInvoice and renderInvoiceSvg from "@goodluckigweze/sealed-treasury-agent". Run runPayrollWorkflow(csvText, { cap: 4000 }). If ok is false, list every warning and stop. If ok is true, show the employer total, the employee view for Amina, the auditor view and the public view, then build her invoice payslip and save the SVG image. Never reveal one person's amount to another role. State plainly that the CSV check is local and the transaction hash is the seeded Zama proof run.</pre>
 <button class="btn ghost" data-copy="promptCode" type="button">Copy prompt</button>
 <p style="margin-top:14px">Expected clean output: <span class="mono">ok true, total 4000, headcount 5, auditorPack withinCap true, amountsSealed true, Amina 1200, onchainTxCreated false</span>, with no individual amounts in auditor or public views.</p></div>

@@ -28,13 +28,13 @@ The Zama proof is a separate seeded run already sealed onchain. Its contract and
 
 Attach your payroll CSV to a Muse or other agent chat and paste:
 
-Install the package with: npm install github:Goodluckigweze/sealed-treasury-agent#clean-invoice
+Install the package with: npm install github:Goodluckigweze/sealed-treasury-agent
 Read my attached payroll CSV. Import runPayrollWorkflow, getRoleView, buildPayslipInvoice and renderInvoiceSvg. Run runPayrollWorkflow(csvText, { cap: 4000 }). If ok is false, list every warning and stop. If ok is true, show the employer total, the employee view, the auditor view and the public view, then build the invoice payslip and save the SVG image. Never reveal one person's amount to another role.
 
 ## Local run
 
 ```bash
-npm install github:Goodluckigweze/sealed-treasury-agent#clean-invoice
+npm install github:Goodluckigweze/sealed-treasury-agent
 npx sealed-treasury payroll.csv --cap 4000
 npx sealed-treasury payroll.csv --cap 4000 --employee Amina --invoice payslip.svg
 ```

@@ -2,7 +2,7 @@
 
 Use this when a user attaches a payroll CSV and wants private payroll checks, role views, or an invoice payslip.
 
-Install: npm install github:Goodluckigweze/sealed-treasury-agent#clean-invoice
+Install: npm install github:Goodluckigweze/sealed-treasury-agent
 
 Call runPayrollWorkflow(csvText, { cap }) with the CSV text and the monthly cap in whole dollars.
 
