@@ -1,1 +1,33 @@
-{"description":"Private payroll checks and auditor proof for AI treasury agents","exports":{".":"./src/index.js"},"files":["src","examples","deployment.json","SKILL.md","README.md"],"license":"MIT","main":"src/index.js","name":"sealed-treasury-agent","scripts":{"test":"node --test"},"type":"module","version":"0.3.0"}
+{
+  "description": "Private payroll checks and auditor proof for AI treasury agents",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "examples",
+    "deployment.json",
+    "SKILL.md",
+    "README.md"
+  ],
+  "license": "MIT",
+  "main": "src/index.js",
+  "name": "@goodluckigweze/sealed-treasury-agent",
+  "scripts": {
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "0.3.0",
+  "bin": {
+    "sealed-treasury": "bin/sealed-treasury.js"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Goodluckigweze/sealed-treasury-agent.git"
+  }
+}

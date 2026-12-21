@@ -3,11 +3,11 @@
 Install from the GitHub repo, then call one function with CSV text the user uploads.
 
 ```bash
-npm install github:Goodluckigweze/sealed-treasury-agent#clean-demo
+npm install @goodluckigweze/sealed-treasury-agent --registry=https://npm.pkg.github.com
 ```
 
 ```js
-import { runPayrollWorkflow, getRoleView } from "sealed-treasury-agent";
+import { runPayrollWorkflow, getRoleView } from "@goodluckigweze/sealed-treasury-agent";
 
 const result = runPayrollWorkflow(csvText, { cap: 4000 });
 ```
