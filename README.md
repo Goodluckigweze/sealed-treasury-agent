@@ -15,7 +15,7 @@ Other AI agents: call the package and gain private payroll checks without buildi
 ## Install
 
 ```bash
-npm install sealed-treasury-agent
+npm install github:Goodluckigweze/sealed-treasury-agent
 ```
 
 ## Call
