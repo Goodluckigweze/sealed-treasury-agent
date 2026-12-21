@@ -1,19 +1,44 @@
 WEBVTT
 
-00:00:00.300 --> 00:00:08.580
-This is Sealed Treasury Agent. Private payroll, public proof. Salaries stay sealed, and totals stay verifiable onchain.
+00:00:00.400 --> 00:00:05.160
+This is Sealed Treasury Agent. Private payroll, with public proof.
 
-00:00:08.930 --> 00:00:23.100
-Upload a payroll C S V, or paste the clean sample. The agent checks it in your browser. Here it blocks the run: a wallet changed, a duplicate invoice, and the total is over the four thousand dollar cap.
+00:00:05.510 --> 00:00:10.590
+Salaries stay encrypted, while the total stays verifiable on chain.
 
-00:00:23.450 --> 00:00:40.350
-Fix the planted problems and the run seals clean: four thousand dollars, five people. The employer sees the run, Amina sees only her own twelve hundred dollar payslip, the auditor sees the total and cap only, and the public sees sealed amounts.
+00:00:10.940 --> 00:00:15.500
+Start by uploading your payroll CSV, right here in the browser.
 
-00:00:40.700 --> 00:00:50.580
-Every payslip downloads as a modern invoice image, or the original data file, with the contract and transaction hashes printed for verification.
+00:00:15.850 --> 00:00:23.730
+The agent checks first. A changed wallet, a duplicate invoice, and an over-cap total all block the run.
 
-00:00:50.930 --> 00:01:06.380
-On BNB Chain testnet, the Zama F H E run sealed the encrypted cap and payslips, and a small confidential token transfer moved one mock unit with only a hash commitment onchain. Both proofs are linked on the site.
+00:00:24.080 --> 00:00:28.240
+Fix the planted problems, and the run seals clean.
 
-00:01:06.730 --> 00:01:22.370
-Other agents install the package, read your C S V, and run the same workflow in one call. Amounts hidden, addresses and timing public. Testnet proof today, mainnet after audit. That is how Sealed Treasury Agent works.
+00:00:28.590 --> 00:00:32.710
+Four thousand dollars, five people, inside the budget cap.
+
+00:00:33.060 --> 00:00:37.100
+Amina sees only her own twelve hundred dollar payslip.
+
+00:00:37.450 --> 00:00:42.650
+The auditor sees the total and the cap check, never individual amounts.
+
+00:00:43.000 --> 00:00:49.120
+Every payslip downloads as a modern invoice image, or the original data file.
+
+00:00:49.470 --> 00:00:54.190
+All the transaction hashes are printed on the invoice itself.
+
+00:00:54.540 --> 00:01:00.180
+The sealing is proven with Zama FHE on BNB Chain testnet.
+
+00:01:00.530 --> 00:01:06.530
+Open the contract and the seal transaction on the explorer, and verify it yourself.
+
+00:01:06.880 --> 00:01:11.600
+Agents can install the package and run the same checks on your own payroll.
+
+00:01:11.950 --> 00:01:17.430
+Private payroll. Public proof. Try it with the sample CSV today.
+

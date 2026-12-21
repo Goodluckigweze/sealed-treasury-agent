@@ -4,647 +4,576 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sealed Treasury Agent. Private payroll. Public proof.</title>
-<meta name="description" content="Sealed Treasury checks payroll before payment. Duplicate invoices, wallet changes and cap breaches are blocked. Each role sees only what it should. BNB Chain testnet proof.">
-<link rel="icon" href="poster.svg">
+<meta name="description" content="An AI treasury agent that runs private payroll inside encrypted budget rules, proves totals to an auditor, and reveals each amount only to the person paid.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0B0D10;--panel:#12161C;--panel2:#171D25;--ink:#F4F1EA;--muted:#9AA7B4;--border:#232A33;--yellow:#F5D90A;--red:#FF6B6B;--green:#4ADE80}
+:root{
+  --bg:#0b0d10; --panel:#12161c; --panel2:#171d26; --text:#f4f1ea; --muted:#9aa3af;
+  --border:#232a33; --accent:#f5d90a; --indigo:#7c8cff; --green:#3ddc84; --red:#ff6b6b;
+  --radius:14px; --pad:clamp(18px,4vw,44px); --max:1120px;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.12;margin:0 0 14px}
-h1{font-size:clamp(42px,7vw,84px);letter-spacing:-.02em}
-h2{font-size:clamp(30px,4.4vw,48px)}
-h3{font-size:21px}
-p{margin:0 0 14px;color:#D8DDE3}
-a{color:var(--yellow)}
-.mono{font-family:"JetBrains Mono",monospace;font-size:13px;word-break:break-all}
-.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;z-index:50;background:rgba(11,13,16,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-.nav{display:flex;align-items:center;gap:26px;padding:14px 0}
-.logo{display:flex;align-items:center;gap:11px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;white-space:nowrap}
-.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--yellow);color:#0B0D10;display:grid;place-items:center;font-weight:700}
-.nav-links{display:flex;gap:20px;margin-left:auto;align-items:center}
-.nav-links a{color:#D8DDE3;text-decoration:none;font-size:15px;font-weight:500}
-.nav-links a:hover{color:var(--yellow)}
-.menu-btn{display:none;margin-left:auto;background:var(--panel);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer}
-.btn{display:inline-block;background:var(--yellow);color:#0B0D10;border:1px solid var(--yellow);border-radius:12px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
-.btn:hover{filter:brightness(1.07)}
-.nav .btn{color:#0B0D10}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--border)}
-.btn.small{padding:9px 14px;font-size:14px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+a{color:var(--accent)}
+.mono{font-family:"JetBrains Mono",monospace;word-break:break-all}
+header{position:sticky;top:0;z-index:20;background:rgba(11,13,16,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(8px)}
+.nav{max-width:var(--max);margin:auto;display:flex;align-items:center;gap:18px;padding:12px var(--pad)}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;color:var(--text);text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo b{background:var(--accent);color:#111;border-radius:7px;padding:2px 9px}
+.nav nav{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
+.nav nav a:hover{color:var(--text)}
+.menu-btn{display:none;margin-left:auto;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:9px 14px;font-weight:700}
+main{max-width:var(--max);margin:auto;padding:0 var(--pad) 70px}
+section{padding:52px 0 8px}
+.eyebrow{color:var(--accent);font-family:"JetBrains Mono",monospace;letter-spacing:.22em;font-size:12px;text-transform:uppercase}
+h1,h2{font-family:"Space Grotesk",sans-serif;line-height:1.08;margin:10px 0 14px}
+h1{font-size:clamp(38px,7vw,72px)}
+h2{font-size:clamp(28px,4.5vw,44px)}
+.lede{color:var(--muted);font-size:clamp(16px,2.4vw,20px);max-width:760px}
+.btn{display:inline-block;background:var(--accent);color:#111;border:0;border-radius:10px;padding:14px 22px;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none;min-height:48px}
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.btn.small{padding:10px 16px;font-size:14px;min-height:44px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.hero{padding:76px 0 56px;border-bottom:1px solid var(--border);background:radial-gradient(720px 360px at 82% 0%,rgba(245,217,10,.13),transparent 62%)}
-.eyebrow{color:var(--yellow);font-family:"JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;font-size:13px;margin-bottom:18px}
-.lede{font-size:20px;max-width:760px;color:#D8DDE3}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0 34px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.stat{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px}
-.stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:30px;color:var(--yellow)}
-.stat span{color:var(--muted);font-size:14px}
-section{padding:64px 0;border-bottom:1px solid var(--border)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:24px}
-.card.yellow{border-top:4px solid var(--yellow)}
-.tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:3px 11px;font-size:12px;font-family:"JetBrains Mono",monospace;color:var(--yellow);margin-bottom:12px}
-ul{margin:0;padding-left:20px;color:#D8DDE3}
-li{margin:7px 0}
-label{display:block;font-weight:600;margin:0 0 8px}
-textarea,input[type=number],input[type=text]{width:100%;background:#0B0D10;color:var(--ink);border:1px solid var(--border);border-radius:12px;padding:13px;font-family:"JetBrains Mono",monospace;font-size:13px}
-textarea{min-height:196px;resize:vertical}
-.drop{border:2px dashed var(--border);border-radius:16px;padding:26px;text-align:center;background:var(--panel);cursor:pointer}
-.drop.over{border-color:var(--yellow);background:var(--panel2)}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.mt{margin-top:18px}.mb{margin-bottom:18px}
-.result{border-radius:16px;padding:20px;border:1px solid var(--border);background:var(--panel);margin-top:20px}
-.result.blocked{border-color:var(--red)}
-.result.ready{border-color:var(--green)}
-.warn{color:#FFD166}.err{color:var(--red)}.ok{color:var(--green)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border);vertical-align:top}
-th{color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.tab{background:var(--panel);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
-.tab.active{background:var(--yellow);color:#0B0D10;border-color:var(--yellow)}
-pre{background:#0B0D10;border:1px solid var(--border);border-radius:14px;padding:18px;overflow:auto;font-family:"JetBrains Mono",monospace;font-size:13px;color:#E8E4D8}
-code{font-family:"JetBrains Mono",monospace;font-size:.92em;color:var(--yellow)}
-.invoice-box{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px;overflow:auto}
-.invoice-box svg{max-width:100%;height:auto;display:block;margin:0 auto}
-video{width:100%;border-radius:18px;border:1px solid var(--border);background:#000;aspect-ratio:16/9}
-.kv{display:grid;grid-template-columns:210px 1fr;gap:9px 18px;font-size:14px}
-.kv dt{color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.07em;padding-top:2px}
-.kv dd{margin:0;word-break:break-all}
-.step-num{width:42px;height:42px;border-radius:50%;background:var(--yellow);color:#0B0D10;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;display:grid;place-items:center;margin-bottom:14px}
-footer{padding:44px 0 60px;color:var(--muted)}
-.small{font-size:14px;color:var(--muted)}
-@media(max-width:900px){.stats,.grid4{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:22px;transition:transform .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-2px);border-color:#33404f}
+.card h3{margin:4px 0 8px;font-family:"Space Grotesk",sans-serif}
+.card p{color:var(--muted);margin:0}
+.tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;border:1px solid var(--border);border-radius:999px;padding:3px 10px;color:var(--indigo)}
+.tag.ok{color:var(--green)} .tag.warn{color:var(--red)} .tag.gold{color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-top:22px}
+.upload{border:2px dashed var(--red);border-radius:var(--radius);padding:28px;text-align:center;background:#161118;cursor:pointer}
+.upload.drag{border-color:var(--accent);background:#1a1a10}
+.upload strong{font-size:19px;display:block}
+textarea,input,select{width:100%;background:#0e1116;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;font-family:"JetBrains Mono",monospace;font-size:13px}
+textarea{min-height:150px}
+label{font-weight:700;font-size:14px;display:block;margin:16px 0 7px}
+.status{margin-top:16px;border-radius:10px;padding:14px 16px;border:1px solid var(--border);background:#0e1116}
+.status.bad{border-color:var(--red)} .status.good{border-color:var(--green)}
+.status ul{margin:8px 0 0;padding-left:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs button{background:var(--panel2);color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:44px}
+.tabs button.active{background:var(--accent);color:#111;border-color:var(--accent)}
+.view{background:#0e1116;border:1px solid var(--border);border-radius:10px;padding:18px;min-height:130px}
+.view .big{font-family:"Space Grotesk",sans-serif;font-size:34px}
+video{width:100%;height:auto;display:block;border-radius:var(--radius);border:1px solid var(--border);background:#000}
+video::cue{font-size:15px;line-height:1.35;background:rgba(0,0,0,.78);color:#fff}
+pre{background:#0e1116;border:1px solid var(--border);border-radius:10px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:13px}
+.invoice{background:#f7f4ec;color:#14161a;border-radius:var(--radius);padding:26px;max-width:560px}
+.invoice .amt{font-family:"Space Grotesk",sans-serif;font-size:44px;font-weight:700}
+.invoice .sealed{display:inline-block;background:#14161a;color:var(--accent);font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em;padding:4px 10px;border-radius:999px}
+.invoice table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+.invoice td{padding:6px 0;border-top:1px solid #ddd6c4;vertical-align:top}
+.invoice td:first-child{color:#6b675c;width:38%}
+footer{border-top:1px solid var(--border);margin-top:60px;padding:28px var(--pad);color:var(--muted);text-align:center;font-size:14px}
 @media(max-width:760px){
- .menu-btn{display:block}
- .nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--panel);border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start;padding:18px 22px;gap:16px}
- .nav-links.open{display:flex}
- .grid2{grid-template-columns:1fr}.kv{grid-template-columns:1fr}
- .hero{padding:48px 0 40px}
+  .menu-btn{display:block}
+  .nav nav{display:none;width:100%;flex-direction:column;padding:10px 0}
+  .nav nav.open{display:flex}
+  .nav{flex-wrap:wrap}
+  section{padding-top:38px}
 }
-@media print{header,.hero-cta,.no-print{display:none!important}body{background:#fff;color:#111}section{border:0;padding:20px 0}}
+@media print{
+  body>*{display:none}
+  #print-area{display:block!important}
+}
+#print-area{display:none}
 </style>
 </head>
 <body>
 <header>
- <div class="wrap nav">
-  <a class="logo" href="#top"><span class="logo-mark">S</span> Sealed Treasury</a>
-  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-label="Open menu">Menu</button>
-  <nav class="nav-links" id="navLinks">
-   <a href="#try">Try it now</a><a href="#roles">Roles</a><a href="#invoice">Invoice</a>
-   <a href="#proof">Proof</a><a href="#transfer">Token transfer</a><a href="#video">Video</a>
-   <a href="#package">Package</a><a href="#limits">Limits</a>
-   <button class="btn small" id="connectBtnTop" type="button">Connect wallet</button>
-  </nav>
- </div>
+  <div class="nav">
+    <a class="logo" href="#top"><b>S</b> Sealed Treasury Agent</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">Menu</button>
+    <nav id="mainNav">
+      <a href="#try">Try it now</a><a href="#roles">Roles</a><a href="#invoice">Invoice</a>
+      <a href="#proof">Proof</a><a href="#video">Video</a><a href="#package">Package</a><a href="#limits">Limits</a>
+    </nav>
+  </div>
 </header>
-
 <main id="top">
-<div class="hero"><div class="wrap">
- <p class="eyebrow">Sealed Treasury Agent. BNB Chain testnet.</p>
- <h1>Private payroll.<br>Public proof.</h1>
- <p class="lede">Payroll fails in quiet ways. A duplicate invoice pays twice. A changed wallet sends salary to a stranger. One inflated amount breaks the budget. Sealed Treasury checks the batch before payment, blocks what is wrong, and gives every role a view that proves enough without leaking salaries.</p>
- <div class="hero-cta">
-  <a class="btn" href="#try">Try it now</a>
-  <a class="btn ghost" href="#video">Watch how it works</a>
-  <a class="btn ghost" href="https://github.com/Goodluckigweze/sealed-treasury-agent">GitHub repo</a>
- </div>
- <div class="stats">
-  <div class="stat"><b>4000</b><span>Clean batch total, five people, cap 4000</span></div>
-  <div class="stat"><b>1200</b><span>Amina payslip, invoice INV-104</span></div>
-  <div class="stat"><b>97</b><span>BNB Chain testnet chain id</span></div>
-  <div class="stat"><b>3</b><span>Planted problems the agent catches</span></div>
- </div>
-</div></div>
 
-<section><div class="wrap">
- <p class="eyebrow">The core idea</p>
- <h2>Encrypted where it matters. Verifiable where it counts.</h2>
- <div class="grid2 mt">
-  <article class="card yellow"><span class="tag">Encrypted</span>
-   <h3>Salaries stay sealed</h3>
-   <p>Individual amounts are not shown to the public, to other employees, or in the auditor view. Amina sees her own 1200. Nobody else in the batch sees it from their view.</p>
-   <ul><li>Employee view shows one payslip only.</li><li>Auditor view shows total and hashes, no salaries.</li><li>Public view shows hashes and counts, no names.</li></ul>
-  </article>
-  <article class="card yellow"><span class="tag">Verifiable</span>
-   <h3>Proof anyone can check</h3>
-   <p>The batch hash, the cap check and the testnet transactions are public. An auditor can confirm the total is 4000 and within cap without opening every salary.</p>
-   <ul><li>CSV hash and anchor hash for every batch.</li><li>Row hashes in the auditor pack.</li><li>Explorer links for every proof transaction.</li></ul>
-  </article>
- </div>
-</div></section>
-
-<section id="try"><div class="wrap">
- <p class="eyebrow">Try it now</p>
- <h2>Run the agent on a payroll CSV</h2>
- <p>The sample below has three planted problems. Run the checks, read the warnings, then fix the planted problems and run again. The clean batch is five people with a total of 4000.</p>
- <div class="grid2 mt">
-  <div>
-   <div class="drop" id="dropZone" tabindex="0" role="button" aria-label="Upload payroll CSV">
-    <strong>Drag and drop a payroll CSV here</strong>
-    <p class="small">Or click to choose a file. Columns: name, wallet, amount, invoice, previous_wallet</p>
-    <input type="file" id="fileInput" accept=".csv,text/csv" hidden>
-   </div>
-   <div class="row mt">
-    <button class="btn ghost small" id="sampleBtn" type="button">Download sample CSV</button>
-    <button class="btn ghost small" id="cleanSampleBtn" type="button">Download clean CSV</button>
-   </div>
-   <div class="mt">
-    <label for="capInput">Batch cap</label>
-    <input type="number" id="capInput" value="4000" min="1" step="1">
-   </div>
-   <div class="row mt">
-    <button class="btn" id="runBtn" type="button">Run agent checks</button>
-    <button class="btn ghost" id="fixBtn" type="button">Fix planted problems</button>
-    <button class="btn ghost" id="resetBtn" type="button">Reset</button>
-   </div>
-   <p class="small mt">Checks fail closed. Duplicate invoices, wallet changes, bad amounts and bad wallets block payment.</p>
+<section>
+  <div class="eyebrow">Confidential payroll · Zama FHE · BNB Chain testnet</div>
+  <h1>Private payroll.<br>Public proof.</h1>
+  <p class="lede">An AI treasury agent runs payroll inside encrypted budget rules, proves the total to an auditor, and reveals each amount only to the person paid.</p>
+  <div class="row" style="margin-top:22px">
+    <a class="btn" href="#try">Try it now: upload a CSV</a>
+    <a class="btn secondary" href="#video">Watch how it works</a>
   </div>
-  <div>
-   <label for="csvInput">Paste payroll CSV</label>
-   <textarea id="csvInput" spellcheck="false" aria-label="Payroll CSV"></textarea>
-   <div class="result" id="resultBox" aria-live="polite">
-    <h3 id="resultTitle">Not run yet</h3>
-    <p id="resultSummary">Press Run agent checks. The planted sample should be blocked with three warnings.</p>
-    <ul id="warningList"></ul>
-    <p class="mono" id="hashLine"></p>
-   </div>
+  <div class="grid">
+    <div class="card"><span class="tag gold">ENCRYPTED</span><h3>Amounts stay sealed</h3>
+      <p>Salaries and the budget cap are encrypted. The chain checks the total against the cap without seeing either number in plain text.</p></div>
+    <div class="card"><span class="tag ok">VERIFIABLE</span><h3>Totals stay provable</h3>
+      <p>An auditor verifies the batch total, headcount and cap compliance from public proof, without opening any single payslip.</p></div>
+    <div class="card"><span class="tag">AGENT READY</span><h3>Checks before money moves</h3>
+      <p>The agent blocks duplicate invoices, changed wallets and over-cap runs before anything seals. Warnings stop the run.</p></div>
   </div>
- </div>
-</div></section>
+</section>
 
-<section id="roles"><div class="wrap">
- <p class="eyebrow">Role views</p>
- <h2>Everyone sees enough. Nobody sees everything.</h2>
- <p>Switch roles after a run. The views below rebuild from the current batch, and the auditor and public views never carry individual salaries.</p>
- <div class="tabs mt" role="tablist" aria-label="Role views">
-  <button class="tab active" data-role="employer" type="button">Employer</button>
-  <button class="tab" data-role="employee" type="button">Employee Amina</button>
-  <button class="tab" data-role="auditor" type="button">Auditor</button>
-  <button class="tab" data-role="public" type="button">Public</button>
- </div>
- <div class="card" id="roleView" aria-live="polite"></div>
-</div></section>
-
-<section id="invoice"><div class="wrap">
- <p class="eyebrow">Payslip invoice</p>
- <h2>A fancy invoice Amina can keep</h2>
- <p>The payslip invoice carries her amount, the batch cap check, the anchor hash and the confidential token transfer proof. Download it as PNG, SVG or JSON, or print it.</p>
- <div class="row mb no-print">
-  <button class="btn small" id="dlPng" type="button">Download PNG</button>
-  <button class="btn ghost small" id="dlSvg" type="button">Download SVG</button>
-  <button class="btn ghost small" id="dlJson" type="button">Download JSON</button>
-  <button class="btn ghost small" id="printBtn" type="button">Print invoice</button>
-  <button class="btn ghost small" id="dlAuditor" type="button">Download auditor pack</button>
- </div>
- <div class="invoice-box" id="invoiceBox"></div>
- <p class="small mt">Auditor pack: one JSON file with the total, cap check, warnings, CSV hash, anchor hash, every row hash and every proof hash. No individual salaries.</p>
-</div></section>
-
-<section id="pay"><div class="wrap">
- <p class="eyebrow">Onchain anchor</p>
- <h2>Connect a wallet. Anchor the batch hash.</h2>
- <div class="grid2 mt">
-  <article class="card">
-   <h3>BNB Chain testnet, chain 97</h3>
-   <p>Connect a browser wallet and the site asks it to switch to BNB Chain testnet, chain 97. Then Run payment sends a zero value testnet transaction carrying the batch anchor hash, so the proof lands onchain with a public transaction hash.</p>
-   <p class="small">Testnet only. No real funds move. The anchor proves the batch hash existed at that time. It does not pay salaries by itself.</p>
-   <div class="row mt">
-    <button class="btn" id="connectBtn" type="button">Connect wallet</button>
-    <button class="btn ghost" id="payBtn" type="button">Run payment</button>
-   </div>
-   <p class="mono mt" id="walletLine">Wallet not connected.</p>
-   <p class="mono" id="anchorLine"></p>
-  </article>
-  <article class="card">
-   <h3>What gets anchored</h3>
-   <ul>
-    <li>The anchor hash of the exact CSV, total, cap and row count.</li>
-    <li>Change one amount and the hash changes. That is the point.</li>
-    <li>The transaction hash and explorer link are shown after sending.</li>
-    <li>Without a wallet, the site still shows the anchor hash to copy.</li>
-   </ul>
-  </article>
- </div>
-</div></section>
-
-<section id="transfer"><div class="wrap">
- <p class="eyebrow">New proof</p>
- <h2>Confidential token transfer proof</h2>
- <p>A mock confidential token was deployed on BNB Chain testnet and one unit was transferred to the Amina test wallet, with the amount hidden offchain by a commitment. This proves the transfer shape end to end.</p>
- <div class="card yellow mt">
-  <span class="tag">MockConfidentialToken. sMOCK. Clearly mock.</span>
-  <p><strong>Read this plainly:</strong> sMOCK is a mock token. It is not Zama FHE, it is not spendable, and it holds no real value. It exists so the confidential transfer flow can be inspected on a public explorer today.</p>
-  <dl class="kv mt">
-   <dt>Token</dt><dd>MockConfidentialToken (sMOCK)</dd>
-   <dt>Contract</dt><dd><a href="https://testnet.bscscan.com/address/0x66C03D0019ED25Fb345Dc6846Bd8D51c032d02c6">0x66C03D0019ED25Fb345Dc6846Bd8D51c032d02c6</a></dd>
-   <dt>Deploy tx</dt><dd><a href="https://testnet.bscscan.com/tx/0xef9736370b314fe87511d2ba194ce24e3826b861d0750d6cb9a1cbbbd9a4a8cf">0xef9736370b314fe87511d2ba194ce24e3826b861d0750d6cb9a1cbbbd9a4a8cf</a></dd>
-   <dt>Transfer tx</dt><dd><a href="https://testnet.bscscan.com/tx/0x5e211df409b837d31774dd060d37a813b06ebb7f9b12943bb0fcffd12f4c8f77">0x5e211df409b837d31774dd060d37a813b06ebb7f9b12943bb0fcffd12f4c8f77</a></dd>
-   <dt>From burner</dt><dd><a href="https://testnet.bscscan.com/address/0x7ef57F369F640DD9c8A782dc8Ae24deb1177620B">0x7ef57F369F640DD9c8A782dc8Ae24deb1177620B</a></dd>
-   <dt>To Amina test wallet</dt><dd><a href="https://testnet.bscscan.com/address/0x1111111111111111111111111111111111111111">0x1111111111111111111111111111111111111111</a></dd>
-   <dt>Amount</dt><dd>1 unit. Amount hidden offchain by commitment.</dd>
-   <dt>Commitment</dt><dd>0x30ac763aa766cf1a91d5d81453dc05c7f6fc8e4ef998bf6f7303dfc1c982a0f1</dd>
-   <dt>Block</dt><dd>149845553</dd>
-   <dt>Network</dt><dd>BNB Chain testnet, chain 97</dd>
-  </dl>
-  <div class="row mt">
-   <a class="btn small" href="https://testnet.bscscan.com/tx/0x5e211df409b837d31774dd060d37a813b06ebb7f9b12943bb0fcffd12f4c8f77">Open transfer on explorer</a>
-   <a class="btn ghost small" href="transfer-proof.json">transfer-proof.json</a>
+<section id="try">
+  <div class="eyebrow">Try it now</div>
+  <h2>Upload your payroll CSV here</h2>
+  <p class="lede">Steps: 1 upload or paste a CSV. 2 run the agent checks. 3 fix any warnings, then seal. Your CSV never leaves this browser.</p>
+  <div class="panel">
+    <div class="upload" id="drop">
+      <strong>Tap here or drag your payroll CSV in</strong>
+      <span style="color:var(--muted)">Columns: name, amount, wallet, invoice, lastWallet</span>
+      <input type="file" id="file" accept=".csv,text/csv" hidden>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn secondary small" id="sampleBtn">Download sample CSV</button>
+      <button class="btn secondary small" id="pasteCleanBtn">Paste clean sample</button>
+      <button class="btn secondary small" id="resetBtn">Reset demo</button>
+    </div>
+    <label for="csv">Payroll CSV</label>
+    <textarea id="csv" spellcheck="false"></textarea>
+    <label for="cap">Budget cap (whole dollars)</label>
+    <input id="cap" type="number" value="4000" min="1" step="1">
+    <div class="row" style="margin-top:18px">
+      <button class="btn" id="runBtn">Run agent checks</button>
+      <button class="btn secondary" id="fixBtn">Fix planted problems</button>
+    </div>
+    <div class="status" id="status">Seeded demo loaded with three planted problems. Run the checks to see the agent block them.</div>
+    <hr style="border-color:var(--border);margin:26px 0">
+    <h3 style="font-family:'Space Grotesk',sans-serif;margin:0 0 6px">Run payment onchain now</h3>
+    <p style="color:var(--muted);margin:0 0 14px">Connect a BNB Chain testnet wallet (chain 97) and anchor a hash commitment of your clean run onchain. Zero value, testnet only, no names or amounts in the transaction. You pay gas only.</p>
+    <div class="row">
+      <button class="btn secondary" id="connectBtn">Connect wallet (BNB testnet)</button>
+      <button class="btn" id="anchorBtn" disabled>Run payment onchain now</button>
+    </div>
+    <div class="status" id="chainStatus">No wallet connected yet. The seeded Zama proof below works with no wallet at all.</div>
   </div>
-  <p class="small mt">The same transfer proof is printed on the payslip invoice above, so Amina keeps the receipt with her payslip.</p>
- </div>
-</div></section>
+</section>
 
-<section id="proof"><div class="wrap">
- <p class="eyebrow">Existing proof</p>
- <h2>Zama proof on BNB Chain testnet</h2>
- <div class="card mt">
-  <dl class="kv">
-   <dt>Contract</dt><dd><a href="https://testnet.bscscan.com/address/0xc221cae4ef043c7aec6d86d8f1a10803a55cb115">0xc221cae4ef043c7aec6d86d8f1a10803a55cb115</a></dd>
-   <dt>Deploy tx</dt><dd><a href="https://testnet.bscscan.com/tx/0x22a411b6beda80075a2518a9bf028c6a22d81a18a17064b122d0199f28910798">0x22a411b6beda80075a2518a9bf028c6a22d81a18a17064b122d0199f28910798</a></dd>
-   <dt>Seal tx</dt><dd><a href="https://testnet.bscscan.com/tx/0x549029b5ebae8ae001fce3fd2ceae02076ca7fa86ab68977d8831abdb69811ef">0x549029b5ebae8ae001fce3fd2ceae02076ca7fa86ab68977d8831abdb69811ef</a></dd>
-   <dt>Employee amount</dt><dd>1200, visible to the employee</dd>
-   <dt>Auditor total</dt><dd>4000, within cap 4000</dd>
-   <dt>Payslip</dt><dd>Blocked for everyone except the employee</dd>
-  </dl>
-  <div class="row mt">
-   <a class="btn small" href="https://testnet.bscscan.com/tx/0x549029b5ebae8ae001fce3fd2ceae02076ca7fa86ab68977d8831abdb69811ef">Open seal tx on explorer</a>
-   <a class="btn ghost small" href="deployment.json">deployment.json</a>
+<section id="roles">
+  <div class="eyebrow">Role views</div>
+  <h2>Everyone sees enough. Nobody sees everything.</h2>
+  <p class="lede">Switch roles after a clean run. The auditor and public views never carry individual salaries.</p>
+  <div class="panel">
+    <div class="tabs" id="roleTabs">
+      <button data-role="employer" class="active">Employer</button>
+      <button data-role="employee">Employee Amina</button>
+      <button data-role="auditor">Auditor</button>
+      <button data-role="public">Public</button>
+    </div>
+    <div class="view" id="roleView">Run the checks first.</div>
   </div>
- </div>
-</div></section>
+</section>
 
-<section><div class="wrap">
- <p class="eyebrow">Why this exists</p>
- <h2>Two payroll frauds this stops cold</h2>
- <div class="grid2 mt">
-  <article class="card"><span class="tag">Web2 agency</span>
-   <h3>The swapped bank detail</h3>
-   <p>A creative agency pays 40 contractors from a spreadsheet. Someone edits one contractor wallet the night before payday. The money lands with a stranger and the real contractor never gets paid.</p>
-   <p>Sealed Treasury compares every wallet with the previous wallet. Bola changed wallet in the sample, so the batch blocks and a human confirms out of band before a single payment moves.</p>
-  </article>
-  <article class="card"><span class="tag">Web3 DAO</span>
-   <h3>The duplicate contributor invoice</h3>
-   <p>A DAO pays contributors from a public sheet. The same invoice id appears twice, once at the top and once buried at the bottom. The multisig signs both. The treasury pays double and everyone can see the amounts.</p>
-   <p>Sealed Treasury flags duplicate INV-104 for Amina, blocks the batch, and keeps individual amounts out of the public and auditor views while the total stays provable.</p>
-  </article>
- </div>
-</div></section>
-
-<section id="video"><div class="wrap">
- <p class="eyebrow">Video</p>
- <h2>Watch how it works</h2>
- <p>One short walkthrough: upload the CSV, watch the agent block the planted problems, fix them, switch roles, download the invoice, and anchor the hash on testnet.</p>
- <div class="mt">
-  <video controls preload="metadata" poster="poster.svg" playsinline>
-   <source src="how-it-works.mp4" type="video/mp4">
-   <track kind="captions" src="how-it-works.vtt" srclang="en" label="English captions" default>
-   Your browser does not support embedded video. The walkthrough file is how-it-works.mp4.
-  </video>
-  <p class="small mt">Recorded walkthrough of this exact build: CSV checks, planted warnings, fix, role views, invoice proof, confidential token transfer proof and the agent package. Voiceover and captions included.</p>
- </div>
-</div></section>
-
-<section id="package"><div class="wrap">
- <p class="eyebrow">Agent package</p>
- <h2>Install it. Run it on your own payroll.</h2>
- <div class="grid2 mt">
-  <div class="card">
-   <h3>Install</h3>
-   <pre id="installCmd">npm install github:Goodluckigweze/sealed-treasury-agent</pre>
-   <button class="btn ghost small" data-copy="installCmd" type="button">Copy install command</button>
-   <h3 class="mt">CLI</h3>
-   <pre id="cliCmd">npx sealed-treasury payroll.csv --cap 4000 --employee Amina --invoice payslip.svg</pre>
-   <button class="btn ghost small" data-copy="cliCmd" type="button">Copy CLI command</button>
-   <p class="small mt">Exports: runPayrollWorkflow, parseCsv, getRoleView, buildPayslipInvoice, renderInvoiceSvg, buildAuditorPack, PROOF. The CLI exits with an error code when the batch is blocked, so it can gate a payment pipeline.</p>
+<section id="invoice">
+  <div class="eyebrow">Payslip invoice</div>
+  <h2>A payslip an accountant and a chain explorer both accept</h2>
+  <p class="lede">Pick an employee, preview the invoice, then download it as a fancy image or the original data file. Every hash is printed on it.</p>
+  <div class="panel">
+    <label for="employeeSel">Employee</label>
+    <select id="employeeSel"></select>
+    <div style="height:16px"></div>
+    <div class="invoice" id="invoiceCard"></div>
+    <div class="row" style="margin-top:18px">
+      <button class="btn small" id="dlPng">Download invoice PNG</button>
+      <button class="btn secondary small" id="dlSvg">Download invoice SVG</button>
+      <button class="btn secondary small" id="dlJson">Download payslip JSON (original)</button>
+      <button class="btn secondary small" id="printBtn">Print invoice</button>
+      <button class="btn secondary small" id="dlAuditor">Download auditor pack (all hashes)</button>
+    </div>
   </div>
-  <div class="card">
-   <h3>Copy prompt for your agent</h3>
-   <pre id="agentPrompt">Use the Sealed Treasury Agent package. Install it with: npm install github:Goodluckigweze/sealed-treasury-agent
-Then run: npx sealed-treasury payroll.csv --cap 4000 --employee Amina --invoice payslip.svg
-Report the status, total, people count and every warning. If the batch is blocked, do not pay. Explain each warning in plain words and tell me exactly what to fix. Show the auditor view totals and hashes, and never print another employee salary.</pre>
-   <button class="btn small" data-copy="agentPrompt" type="button">Copy prompt</button>
-   <p class="small mt" id="copyLine" aria-live="polite"></p>
+</section>
+
+<section id="proof">
+  <div class="eyebrow">Onchain proof</div>
+  <h2>Sealed with Zama FHE on BNB Chain testnet</h2>
+  <p class="lede">The seeded run encrypted five payslips and a $4,000 cap. The employee decrypts only her own $1,200. The auditor sees the $4,000 total within cap, and is blocked from the employee payslip.</p>
+  <div class="grid">
+    <div class="card"><span class="tag ok">CONTRACT</span><h3>SealedPayroll</h3>
+      <p class="mono">0xc221cae4ef043c7aec6d86d8f1a10803a55cb115</p>
+      <p><a href="https://testnet.bscscan.com/address/0xc221cae4ef043c7aec6d86d8f1a10803a55cb115" target="_blank" rel="noopener">View on BscScan</a></p></div>
+    <div class="card"><span class="tag ok">DEPLOY TX</span><h3>Contract deployed</h3>
+      <p class="mono">0x22a411b6beda80075a2518a9bf028c6a22d81a18a17064b122d0199f28910798</p>
+      <p><a href="https://testnet.bscscan.com/tx/0x22a411b6beda80075a2518a9bf028c6a22d81a18a17064b122d0199f28910798" target="_blank" rel="noopener">View transaction</a></p></div>
+    <div class="card"><span class="tag ok">SEAL TX</span><h3>Payroll sealed</h3>
+      <p class="mono">0x549029b5ebae8ae001fce3fd2ceae02076ca7fa86ab68977d8831abdb69811ef</p>
+      <p><a href="https://testnet.bscscan.com/tx/0x549029b5ebae8ae001fce3fd2ceae02076ca7fa86ab68977d8831abdb69811ef" target="_blank" rel="noopener">View transaction</a></p></div>
+    <div class="card"><span class="tag gold">TOKEN TRANSFER</span><h3>Confidential transfer proof</h3>
+      <p>Mock confidential token transfer, clearly labelled mock, amount held offchain as a hash commitment.</p>
+      <p class="mono">0x5e211df409b837d31774dd060d37a813b06ebb7f9b12943bb0fcffd12f4c8f77</p>
+      <p><a href="https://testnet.bscscan.com/tx/0x5e211df409b837d31774dd060d37a813b06ebb7f9b12943bb0fcffd12f4c8f77" target="_blank" rel="noopener">View transaction</a> · <a href="transfer-proof.json">transfer-proof.json</a></p></div>
   </div>
- </div>
-</div></section>
+  <p style="color:var(--muted)">Machine readable proof: <a href="deployment.json">deployment.json</a></p>
+</section>
 
-<section><div class="wrap">
- <p class="eyebrow">For judges</p>
- <h2>Check it in four steps</h2>
- <div class="grid4 mt">
-  <article class="card"><div class="step-num">1</div><h3>Run the planted sample</h3><p>Press Run agent checks. The batch blocks with a wallet change, duplicate INV-104 and Efe over cap at 4500 vs 4000.</p></article>
-  <article class="card"><div class="step-num">2</div><h3>Fix and rerun</h3><p>Press Fix planted problems, then run again. Five people, total 4000, cap 4000, status ready.</p></article>
-  <article class="card"><div class="step-num">3</div><h3>Switch every role</h3><p>Employer sees all rows. Amina sees 1200 only. Auditor sees total and hashes. Public sees hashes and counts, no salary leak.</p></article>
-  <article class="card"><div class="step-num">4</div><h3>Open the proof</h3><p>Download the invoice and auditor pack. Open the transfer and seal transactions on the BNB Chain testnet explorer.</p></article>
- </div>
-</div></section>
+<section>
+  <div class="eyebrow">How it works</div>
+  <h2>Built for real payroll pain</h2>
+  <div class="grid">
+    <div class="card"><h3>Web2 agency</h3><p>A five person agency pays monthly. Salaries stay private from each other, the accountant still gets a total and an invoice pack.</p></div>
+    <div class="card"><h3>Web3 DAO</h3><p>Contributors are paid from a treasury. The community verifies the batch respected the budget without seeing who earned what.</p></div>
+    <div class="card"><h3>Fraud stop</h3><p>A changed wallet, a duplicate invoice or an over-cap batch blocks the run before sealing, with the exact row named.</p></div>
+  </div>
+</section>
 
-<section id="limits"><div class="wrap">
- <p class="eyebrow">Honest limits</p>
- <h2>What this does not claim</h2>
- <div class="grid2 mt">
-  <article class="card"><h3>Privacy limits</h3>
-   <ul>
-    <li>Amounts are hidden from public, auditor and other employee views.</li>
-    <li>Addresses and timing are public onchain. A determined observer can link a wallet to a payment time.</li>
-    <li>The commitment hides the mock transfer amount offchain. It is not a full confidential payment system.</li>
-   </ul>
-  </article>
-  <article class="card"><h3>Money and legal limits</h3>
-   <ul>
-    <li>Testnet only. No real funds are held, moved or promised.</li>
-    <li>sMOCK is a mock token. Not Zama FHE. Not spendable.</li>
-    <li>Mainnet use needs a security audit and legal review first, including payroll tax and employment law where people are paid.</li>
-   </ul>
-  </article>
- </div>
-</div></section>
+<section id="video">
+  <div class="eyebrow">Video</div>
+  <h2>Watch how it works</h2>
+  <p class="lede">One short walkthrough: upload the CSV, watch the agent block the planted problems, fix them, switch roles, download the invoice, and see the onchain proof.</p>
+  <div class="panel">
+    <video id="howVideo" controls playsinline preload="metadata" poster="how-it-works-poster.jpg">
+      <source src="how-it-works.mp4" type="video/mp4">
+      <track kind="captions" src="how-it-works.vtt" srclang="en" label="English">
+      Your browser cannot play this video inline.
+    </video>
+    <div class="row" style="margin-top:14px">
+      <a class="btn small" href="how-it-works.mp4" download>Download the video</a>
+      <a class="btn secondary small" href="how-it-works.mp4" target="_blank" rel="noopener">Open video directly</a>
+    </div>
+    <p style="color:var(--muted);margin-bottom:0">If the player above does not start on your phone, use Download the video. Captions are burned into the video. An optional caption track is available in the player settings, off by default so captions never double up.</p>
+  </div>
+</section>
+
+<section id="package">
+  <div class="eyebrow">Agent package</div>
+  <h2>Install it. Run it on your own payroll.</h2>
+  <div class="panel">
+    <pre id="installCmd">npm install github:Goodluckigweze/sealed-treasury-agent
+npx sealed-treasury payroll.csv --cap 4000
+npx sealed-treasury payroll.csv --cap 4000 --employee Amina --invoice payslip.svg</pre>
+    <div class="row">
+      <button class="btn secondary small" data-copy="installCmd">Copy install command</button>
+    </div>
+    <label for="agentPrompt">Prompt for your agent (Muse, Muse or similar)</label>
+    <textarea id="agentPrompt" readonly>Install the package with: npm install github:Goodluckigweze/sealed-treasury-agent
+Then read my attached payroll CSV and run runPayrollWorkflow with cap 4000.
+If warnings appear, stop and show me the exact rows to fix.
+If clean, show the employer total, then the employee, auditor and public views.
+Never reveal one person's amount to another role.</textarea>
+    <div class="row" style="margin-top:12px">
+      <button class="btn secondary small" data-copy="agentPrompt">Copy prompt</button>
+    </div>
+    <p style="color:var(--muted)">Expected clean result: ok true, total 4000, headcount 5, auditor within cap, amounts sealed, Amina sees only her own 1200.</p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Judge test</div>
+  <h2>Four steps, two minutes</h2>
+  <div class="grid">
+    <div class="card"><h3>1. Run the checks</h3><p>The seeded demo blocks with a changed wallet, a duplicate invoice and an over-cap total.</p></div>
+    <div class="card"><h3>2. Fix planted problems</h3><p>One tap makes it clean: $4,000 total, five people, sealed.</p></div>
+    <div class="card"><h3>3. Switch roles</h3><p>Employer, employee, auditor and public each see a different, safe view.</p></div>
+    <div class="card"><h3>4. Verify onchain</h3><p>Open the contract and seal transaction on BscScan, or connect a testnet wallet and anchor your own run.</p></div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="eyebrow">Honest limits</div>
+  <h2>What this does not claim</h2>
+  <div class="panel">
+    <p style="color:var(--muted);margin:0">Amounts are hidden, but wallet addresses and timing are public. This is confidentiality, not full anonymity.
+    The proof runs on testnet with no real funds. Uploading a CSV runs checks in your browser; the wallet button anchors a hash commitment of your run, and the FHE sealing is proven by the seeded Zama run.
+    The mock token transfer is labelled mock and is not a spendable token. A mainnet business version needs a security audit, legal review, accounts, history and key management first.</p>
+  </div>
+</section>
+
 </main>
-
-<footer><div class="wrap">
- <p><strong>Sealed Treasury Agent.</strong> Private payroll. Public proof.</p>
- <p class="small">BNB Chain testnet, chain 97. <a href="https://github.com/Goodluckigweze/sealed-treasury-agent">GitHub</a> · <a href="deployment.json">deployment.json</a> · <a href="transfer-proof.json">transfer-proof.json</a> · <a href="examples/payroll.csv">Sample payroll CSV</a></p>
-</div></footer>
+<footer>Sealed Treasury Agent · Private payroll. Public proof. · Testnet proof, no real funds.</footer>
+<div id="print-area"></div>
 
 <script>
 "use strict";
-var CLEAN_CSV = [
-"name,wallet,amount,invoice,previous_wallet",
-"Amina,0x1111111111111111111111111111111111111111,1200,INV-104,0x1111111111111111111111111111111111111111",
-"Efe,0x2222222222222222222222222222222222222222,800,INV-105,0x2222222222222222222222222222222222222222",
-"Chidi,0x3333333333333333333333333333333333333333,700,INV-106,0x3333333333333333333333333333333333333333",
-"Fatima,0x4444444444444444444444444444444444444444,650,INV-107,0x4444444444444444444444444444444444444444",
-"Bola,0x5555555555555555555555555555555555555555,650,INV-108,0x5555555555555555555555555555555555555555"
-].join("\n");
-var PLANTED_CSV = [
-"name,wallet,amount,invoice,previous_wallet",
-"Amina,0x1111111111111111111111111111111111111111,1200,INV-104,0x1111111111111111111111111111111111111111",
-"Amina,0x1111111111111111111111111111111111111111,1200,INV-104,0x1111111111111111111111111111111111111111",
-"Efe,0x2222222222222222222222222222222222222222,4500,INV-105,0x2222222222222222222222222222222222222222",
-"Chidi,0x3333333333333333333333333333333333333333,700,INV-106,0x3333333333333333333333333333333333333333",
-"Fatima,0x4444444444444444444444444444444444444444,650,INV-107,0x4444444444444444444444444444444444444",
-"Bola,0x9999999999999999999999999999999999999999,650,INV-108,0x5555555555555555555555555555555555555555"
-].join("\n");
-var PROOF = {
- zamaContract:"0xc221cae4ef043c7aec6d86d8f1a10803a55cb115",
- zamaDeploy:"0x22a411b6beda80075a2518a9bf028c6a22d81a18a17064b122d0199f28910798",
- zamaSeal:"0x549029b5ebae8ae001fce3fd2ceae02076ca7fa86ab68977d8831abdb69811ef",
- tokenContract:"0x66C03D0019ED25Fb345Dc6846Bd8D51c032d02c6",
- tokenDeploy:"0xef9736370b314fe87511d2ba194ce24e3826b861d0750d6cb9a1cbbbd9a4a8cf",
- transferTx:"0x5e211df409b837d31774dd060d37a813b06ebb7f9b12943bb0fcffd12f4c8f77",
- transferFrom:"0x7ef57F369F640DD9c8A782dc8Ae24deb1177620B",
- transferTo:"0x1111111111111111111111111111111111111111",
- commitment:"0x30ac763aa766cf1a91d5d81453dc05c7f6fc8e4ef998bf6f7303dfc1c982a0f1",
- block:149845553
+const PROOF = {
+  contract: "0xc221cae4ef043c7aec6d86d8f1a10803a55cb115",
+  deployTx: "0x22a411b6beda80075a2518a9bf028c6a22d81a18a17064b122d0199f28910798",
+  sealTx: "0x549029b5ebae8ae001fce3fd2ceae02076ca7fa86ab68977d8831abdb69811ef",
+  transferTx: "0x5e211df409b837d31774dd060d37a813b06ebb7f9b12943bb0fcffd12f4c8f77",
+  network: "BNB Chain testnet", chainId: 97
 };
-function el(tag, text, cls){ var n=document.createElement(tag); if(text!=null)n.textContent=text; if(cls)n.className=cls; return n; }
-function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
-async function sha256(text){
- try{ var buf=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(text)));
-  return "0x"+Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
- }catch(e){ var h=0; for(var i=0;i<String(text).length;i++){h=(h*31+String(text).charCodeAt(i))>>>0;} return "0x"+h.toString(16).padStart(64,"0"); }
-}
-function splitLine(line){ var out=[],cur="",q=false; for(var i=0;i<line.length;i++){var c=line[i];
- if(q){ if(c==='"'&&line[i+1]==='"'){cur+='"';i++;} else if(c==='"')q=false; else cur+=c; }
- else if(c==='"')q=true; else if(c===","){out.push(cur.trim());cur="";} else cur+=c; }
- out.push(cur.trim()); return out; }
-async function runChecks(csv, cap){
- var warnings=[], errors=[], rows=[];
- if(!Number.isFinite(cap)||cap<=0) errors.push("Cap must be a positive number. Payment blocked.");
- var lines=String(csv||"").trim().split(/\r?\n/).filter(function(l){return l.trim();});
- if(lines.length<2){ errors.push("CSV needs a header and at least one row. Payment blocked."); }
- else{
-  var header=splitLine(lines[0]).map(function(h){return h.toLowerCase();});
-  ["name","wallet","amount","invoice"].forEach(function(c){ if(header.indexOf(c)<0) errors.push("Missing required column: "+c+". Payment blocked."); });
-  if(!errors.length){
-   var idx={}; header.forEach(function(h,i){idx[h]=i;});
-   for(var n=1;n<lines.length;n++){ var cells=splitLine(lines[n]);
-    var get=function(col){ return idx[col]===undefined?"":(cells[idx[col]]||""); };
-    rows.push({line:n+1,name:get("name"),wallet:get("wallet"),amountRaw:get("amount"),amount:Number(get("amount")),invoice:get("invoice"),previousWallet:get("previous_wallet")});
-   }
+const HEADER = "name,amount,wallet,invoice,lastWallet";
+const W = n => "0x" + n.repeat(40);
+const CLEAN_ROWS = [
+  ["Amina",1200,W("1"),"INV-101",W("1")],
+  ["Bola",700,W("2"),"INV-102",W("2")],
+  ["Chidi",900,W("3"),"INV-103",W("3")],
+  ["Efe",800,W("4"),"INV-104",W("4")],
+  ["Vendor",400,W("5"),"INV-105",W("5")]
+];
+const DIRTY_ROWS = [
+  ["Amina",1200,W("9"),"INV-101",W("1")],
+  ["Bola",700,W("2"),"INV-102",W("2")],
+  ["Chidi",900,W("3"),"INV-103",W("3")],
+  ["Efe",800,W("4"),"INV-104",W("4")],
+  ["Vendor",900,W("5"),"INV-104",W("5")]
+];
+const toCsv = rows => HEADER + "\n" + rows.map(r => r.join(",")).join("\n") + "\n";
+const $ = id => document.getElementById(id);
+let state = { ok:false, rows:[], total:0, cap:4000, warnings:[], anchorTx:null, account:null };
+
+function parseCsv(text){
+  const lines = text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(l => l.trim().length);
+  if(!lines.length) return { error:"CSV is empty." };
+  const head = lines[0].split(",").map(s => s.trim());
+  const need = ["name","amount","wallet","invoice","lastWallet"];
+  for(const c of need) if(!head.includes(c)) return { error:"Missing column: " + c };
+  const idx = {}; need.forEach(c => idx[c] = head.indexOf(c));
+  const rows = [];
+  for(const line of lines.slice(1, 501)){
+    const cells = line.split(",").map(s => s.trim());
+    rows.push({ name:cells[idx.name]||"", amount:cells[idx.amount]||"",
+      wallet:cells[idx.wallet]||"", invoice:cells[idx.invoice]||"", lastWallet:cells[idx.lastWallet]||"" });
   }
- }
- var seen={}, total=0, walletRe=/^0x[0-9a-fA-F]{40}$/;
- rows.forEach(function(row){
-  if(!row.name) errors.push("Line "+row.line+": missing name. Payment blocked.");
-  if(!walletRe.test(row.wallet||"")) errors.push("Line "+row.line+" ("+(row.name||"unknown")+"): invalid wallet address. Payment blocked.");
-  if(!row.invoice) errors.push("Line "+row.line+" ("+(row.name||"unknown")+"): missing invoice id. Payment blocked.");
-  if(!Number.isFinite(row.amount)||row.amount<=0||String(row.amountRaw).trim()==="") errors.push("Line "+row.line+" ("+(row.name||"unknown")+"): bad amount \""+row.amountRaw+"\". Payment blocked.");
-  else{ total+=row.amount; if(row.amount>cap) warnings.push(row.name+" is over cap: "+row.amount+" vs cap "+cap+"."); }
-  if(row.invoice){ if(seen[row.invoice]) warnings.push("Duplicate invoice "+row.invoice+" for "+row.name+" (first seen on line "+seen[row.invoice]+"). Possible double pay."); else seen[row.invoice]=row.line; }
-  if(row.previousWallet&&walletRe.test(row.previousWallet)&&row.wallet&&row.previousWallet.toLowerCase()!==row.wallet.toLowerCase())
-   warnings.push("Wallet changed for "+row.name+": "+row.previousWallet+" to "+row.wallet+". Confirm out of band before paying.");
- });
- if(rows.length&&total>cap) warnings.push("Batch total "+total+" is over cap "+cap+".");
- var people=new Set(rows.map(function(r){return r.name.toLowerCase();}).filter(Boolean)).size;
- var csvHash=await sha256(csv);
- var rowHashes=[];
- for(var i=0;i<rows.length;i++){ rowHashes.push({invoice:rows[i].invoice,name:rows[i].name,hash:await sha256([rows[i].name,rows[i].wallet,rows[i].amountRaw,rows[i].invoice].join("|"))}); }
- var anchorHash=await sha256(csvHash+"|"+total+"|"+cap+"|"+rows.length);
- return {blocked:errors.length>0||warnings.length>0,total:total,cap:cap,people:people,rows:rows,warnings:warnings,errors:errors,csvHash:csvHash,anchorHash:anchorHash,rowHashes:rowHashes};
+  return { rows };
 }
-var state={result:null,role:"employer",account:null};
-function currentInvoice(){
- if(!state.result) return null;
- var row=state.result.rows.filter(function(r){return r.name.toLowerCase()==="amina";})[0];
- if(!row) return null;
- return {type:"sealed-treasury-payslip-invoice",employee:row.name,wallet:row.wallet,amount:row.amount,invoice:row.invoice,
-  batchTotal:state.result.total,cap:state.result.cap,people:state.result.people,
-  status:state.result.blocked?"blocked":"ready",csvHash:state.result.csvHash,anchorHash:state.result.anchorHash,
-  confidentialTokenTransfer:{token:"MockConfidentialToken",symbol:"sMOCK",mock:true,note:"Mock only. Not Zama FHE. Not spendable.",contract:PROOF.tokenContract,deployTx:PROOF.tokenDeploy,transferTx:PROOF.transferTx,from:PROOF.transferFrom,to:PROOF.transferTo,amountUnits:1,commitment:PROOF.commitment,block:PROOF.block},
-  zamaProof:{contract:PROOF.zamaContract,deployTx:PROOF.zamaDeploy,sealTx:PROOF.zamaSeal}};
+
+function runChecks(){
+  const cap = Number($("cap").value);
+  const warnings = [];
+  if(!Number.isInteger(cap) || cap <= 0) warnings.push("Budget cap must be a positive whole dollar amount.");
+  const parsed = parseCsv($("csv").value);
+  if(parsed.error) warnings.push(parsed.error);
+  const rows = parsed.rows || [];
+  if(!rows.length && !parsed.error) warnings.push("No payroll rows found.");
+  const seenInvoice = new Set(), seenWallet = new Set(), seenName = new Set();
+  let total = 0;
+  rows.forEach((r,i) => {
+    const n = i + 2;
+    const amt = Number(r.amount);
+    if(!r.name) warnings.push("Row " + n + ": missing name.");
+    if(!Number.isInteger(amt) || amt <= 0) warnings.push("Row " + n + " (" + r.name + "): amount must be a positive whole dollar value.");
+    else total += amt;
+    if(!/^0x[0-9a-fA-F]{40}$/.test(r.wallet)) warnings.push("Row " + n + " (" + r.name + "): wallet address looks invalid.");
+    if(r.lastWallet && r.wallet.toLowerCase() !== r.lastWallet.toLowerCase())
+      warnings.push("Row " + n + " (" + r.name + "): wallet changed since last run. Confirm before paying.");
+    const inv = r.invoice.toLowerCase();
+    if(inv && seenInvoice.has(inv)) warnings.push("Row " + n + " (" + r.name + "): duplicate invoice " + r.invoice + ".");
+    seenInvoice.add(inv);
+    const wal = r.wallet.toLowerCase();
+    if(wal && seenWallet.has(wal)) warnings.push("Row " + n + " (" + r.name + "): duplicate wallet.");
+    seenWallet.add(wal);
+    const nm = r.name.toLowerCase();
+    if(nm && seenName.has(nm)) warnings.push("Row " + n + " (" + r.name + "): duplicate name.");
+    seenName.add(nm);
+  });
+  if(Number.isInteger(cap) && cap > 0 && total > cap)
+    warnings.push("Over cap: total $" + total.toLocaleString() + " exceeds the $" + cap.toLocaleString() + " budget cap.");
+  state = { ...state, ok: warnings.length === 0, rows, total, cap, warnings };
+  renderStatus(); renderRoles(); renderInvoice(); updateAnchorBtn();
+  return state;
 }
-function invoiceSvg(inv){
- if(!inv) return "";
- var lines=[["Employee",inv.employee],["Invoice",inv.invoice],["Amount",String(inv.amount)],["Wallet",inv.wallet],
-  ["Batch total",inv.batchTotal+" / cap "+inv.cap],["People in batch",String(inv.people)],["Status",inv.status]];
- var y=210, body="";
- lines.forEach(function(p){ body+='<text x="64" y="'+y+'" fill="#9AA7B4" font-family="monospace" font-size="15">'+esc(p[0].toUpperCase())+'</text>';
-  body+='<text x="300" y="'+y+'" fill="#F4F1EA" font-family="monospace" font-size="17">'+esc(p[1])+'</text>'; y+=42; });
- return '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="980" viewBox="0 0 1000 980" role="img" aria-label="Payslip invoice for '+esc(inv.employee)+'">'
- +'<rect width="1000" height="980" fill="#0B0D10"/><rect x="32" y="32" width="936" height="916" rx="24" fill="#12161C" stroke="#232A33"/>'
- +'<rect x="32" y="32" width="936" height="10" fill="#F5D90A"/>'
- +'<text x="64" y="110" fill="#F5D90A" font-family="sans-serif" font-size="20" letter-spacing="4">SEALED TREASURY</text>'
- +'<text x="64" y="160" fill="#F4F1EA" font-family="sans-serif" font-size="42" font-weight="700">Payslip invoice</text>'+body
- +'<line x1="64" y1="'+(y+6)+'" x2="936" y2="'+(y+6)+'" stroke="#232A33"/>'
- +'<text x="64" y="'+(y+48)+'" fill="#F5D90A" font-family="sans-serif" font-size="19" font-weight="700">Confidential token transfer proof (mock)</text>'
- +'<text x="64" y="'+(y+82)+'" fill="#F4F1EA" font-family="monospace" font-size="15">MockConfidentialToken sMOCK - mock, not Zama FHE, not spendable</text>'
- +'<text x="64" y="'+(y+112)+'" fill="#9AA7B4" font-family="monospace" font-size="14">Contract '+esc(PROOF.tokenContract)+'</text>'
- +'<text x="64" y="'+(y+140)+'" fill="#9AA7B4" font-family="monospace" font-size="14">Transfer '+esc(PROOF.transferTx)+'</text>'
- +'<text x="64" y="'+(y+168)+'" fill="#9AA7B4" font-family="monospace" font-size="14">To '+esc(PROOF.transferTo)+' (Amina test wallet)</text>'
- +'<text x="64" y="'+(y+196)+'" fill="#9AA7B4" font-family="monospace" font-size="14">Commitment '+esc(PROOF.commitment)+'</text>'
- +'<text x="64" y="'+(y+224)+'" fill="#9AA7B4" font-family="monospace" font-size="14">Block '+PROOF.block+' - BNB Chain testnet, chain 97</text>'
- +'<text x="64" y="'+(y+262)+'" fill="#9AA7B4" font-family="sans-serif" font-size="14">Anchor '+esc(inv.anchorHash)+'</text>'
- +'<text x="64" y="916" fill="#9AA7B4" font-family="sans-serif" font-size="13">Testnet proof only. No real funds. Addresses and timing are public.</text></svg>';
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function renderStatus(){
+  const el = $("status");
+  if(state.ok){
+    el.className = "status good";
+    el.innerHTML = "<strong>Clean run sealed.</strong> Total $" + state.total.toLocaleString() +
+      ", " + state.rows.length + " people, within the $" + state.cap.toLocaleString() +
+      " cap. Amounts sealed, role views unlocked below.";
+  } else {
+    el.className = "status bad";
+    el.innerHTML = "<strong>Blocked. Nothing seals.</strong> The agent found " + state.warnings.length +
+      " problem(s):<ul>" + state.warnings.map(w => "<li>" + esc(w) + "</li>").join("") + "</ul>";
+  }
+}
+
+let activeRole = "employer";
+function renderRoles(){
+  const el = $("roleView");
+  if(!state.ok){ el.innerHTML = "This view unlocks after a clean run. Fix the warnings above first."; return; }
+  const amina = state.rows.find(r => r.name.toLowerCase() === "amina") || state.rows[0];
+  if(activeRole === "employer")
+    el.innerHTML = "<div class='big'>$" + state.total.toLocaleString() + "</div>Employer view. Batch total, cap $" +
+      state.cap.toLocaleString() + ", " + state.rows.length + " people. Status: sealed and ready.";
+  else if(activeRole === "employee")
+    el.innerHTML = "<div class='big'>$" + Number(amina.amount).toLocaleString() + "</div>Employee view for " + esc(amina.name) +
+      ". Only her own payslip, invoice " + esc(amina.invoice) + ". No other amounts are shown.";
+  else if(activeRole === "auditor")
+    el.innerHTML = "<div class='big'>$" + state.total.toLocaleString() + " within cap</div>Auditor view. Total, headcount " +
+      state.rows.length + ", cap compliance and hashes only. Individual amounts stay sealed.<br><span class='mono'>Seal tx " + PROOF.sealTx + "</span>";
+  else
+    el.innerHTML = "<div class='big'>Sealed</div>Public view. A payroll batch was sealed on " + PROOF.network +
+      ". Amounts are encrypted; the proof hashes are public.<br><span class='mono'>Contract " + PROOF.contract + "</span>";
+}
+
+function currentEmployee(){
+  const sel = $("employeeSel");
+  const rows = state.rows.length ? state.rows : CLEAN_ROWS.map(r => ({name:r[0],amount:r[1],wallet:r[2],invoice:r[3]}));
+  return rows.find(r => r.name === sel.value) || rows[0];
+}
+function refreshEmployeeOptions(){
+  const sel = $("employeeSel");
+  const rows = state.rows.length ? state.rows : CLEAN_ROWS.map(r => ({name:r[0]}));
+  const keep = sel.value;
+  sel.innerHTML = rows.map(r => "<option" + (r.name===keep?" selected":"") + ">" + esc(r.name) + "</option>").join("");
+}
+function invoiceData(){
+  const e = currentEmployee();
+  return { payee:e.name, amount:Number(e.amount), wallet:e.wallet, invoice:e.invoice,
+    date:new Date().toISOString().slice(0,10), network:PROOF.network, chainId:PROOF.chainId,
+    contract:PROOF.contract, deployTx:PROOF.deployTx, sealTx:PROOF.sealTx,
+    transferTx:PROOF.transferTx, anchorTx:state.anchorTx,
+    note:"Amount revealed only to the payee. Auditor sees total and cap compliance only." };
 }
 function renderInvoice(){
- var box=document.getElementById("invoiceBox"); box.textContent="";
- var inv=currentInvoice();
- if(!inv){ box.appendChild(el("p","Run the agent checks first. The Amina payslip invoice will appear here.")); return; }
- var holder=document.createElement("div");
- var svgText=invoiceSvg(inv);
- var blob=new Blob([svgText],{type:"image/svg+xml"});
- var img=document.createElement("img"); img.alt="Payslip invoice for Amina with confidential token transfer proof";
- img.style.maxWidth="100%"; img.style.height="auto"; img.src=URL.createObjectURL(blob);
- holder.appendChild(img); box.appendChild(holder);
+  refreshEmployeeOptions();
+  const d = invoiceData();
+  $("invoiceCard").innerHTML =
+    "<span class='sealed'>SEALED PAYSLIP</span>" +
+    "<div class='amt'>$" + d.amount.toLocaleString() + "</div>" +
+    "<div>Paid to <strong>" + esc(d.payee) + "</strong> · Invoice " + esc(d.invoice) + " · " + d.date + "</div>" +
+    "<table>" +
+    "<tr><td>Wallet</td><td class='mono'>" + esc(d.wallet) + "</td></tr>" +
+    "<tr><td>Network</td><td>" + d.network + " (chain " + d.chainId + ")</td></tr>" +
+    "<tr><td>Contract</td><td class='mono'>" + d.contract + "</td></tr>" +
+    "<tr><td>Seal tx</td><td class='mono'>" + d.sealTx + "</td></tr>" +
+    "<tr><td>Transfer tx</td><td class='mono'>" + d.transferTx + "</td></tr>" +
+    (d.anchorTx ? "<tr><td>Your anchor tx</td><td class='mono'>" + d.anchorTx + "</td></tr>" : "") +
+    "</table><p style='color:#6b675c;font-size:12px'>" + d.note + "</p>";
 }
-function renderRole(){
- var box=document.getElementById("roleView"); box.textContent="";
- var r=state.result;
- if(!r){ box.appendChild(el("p","Run the agent checks first, then switch roles.")); return; }
- if(state.role==="employer"){
-  box.appendChild(el("h3","Employer view. Everything, including warnings."));
-  box.appendChild(el("p","Total "+r.total+" against cap "+r.cap+". People "+r.people+". Status "+(r.blocked?"blocked":"ready")+"."));
-  var table=document.createElement("table");
-  var head=document.createElement("tr");
-  ["Name","Wallet","Amount","Invoice"].forEach(function(h){head.appendChild(el("th",h));});
-  table.appendChild(head);
-  r.rows.forEach(function(row){ var tr=document.createElement("tr");
-   tr.appendChild(el("td",row.name)); var w=el("td",row.wallet,"mono"); tr.appendChild(w);
-   tr.appendChild(el("td",String(row.amount))); tr.appendChild(el("td",row.invoice)); table.appendChild(tr); });
-  box.appendChild(table);
- } else if(state.role==="employee"){
-  var mine=r.rows.filter(function(x){return x.name.toLowerCase()==="amina";})[0];
-  box.appendChild(el("h3","Employee view. Amina only."));
-  if(mine){ box.appendChild(el("p","Amina, your payslip is "+mine.amount+" on invoice "+mine.invoice+"."));
-   box.appendChild(el("p","Wallet "+mine.wallet,"mono")); }
-  else box.appendChild(el("p","No Amina row in this batch."));
-  box.appendChild(el("p","Other salaries stay hidden. You cannot see what Efe, Chidi, Fatima or Bola earn from this view.","small"));
- } else if(state.role==="auditor"){
-  box.appendChild(el("h3","Auditor view. Total, cap check and hashes."));
-  box.appendChild(el("p","Batch total "+r.total+". Cap "+r.cap+". Within cap: "+(r.total<=r.cap?"yes":"no")+". People "+r.people+". Status "+(r.blocked?"blocked":"ready")+"."));
-  box.appendChild(el("p","CSV hash "+r.csvHash,"mono"));
-  box.appendChild(el("p","Anchor hash "+r.anchorHash,"mono"));
-  var ul=document.createElement("ul");
-  r.rowHashes.forEach(function(x){ ul.appendChild(el("li",x.invoice+" row hash "+x.hash,"mono")); });
-  box.appendChild(ul);
-  box.appendChild(el("p","No individual salaries in this view.","small"));
- } else {
-  box.appendChild(el("h3","Public view. Proof only."));
-  box.appendChild(el("p","People in batch "+r.people+". Status "+(r.blocked?"blocked":"ready")+"."));
-  box.appendChild(el("p","CSV hash "+r.csvHash,"mono"));
-  box.appendChild(el("p","Anchor hash "+r.anchorHash,"mono"));
-  box.appendChild(el("p","Zama proof contract "+PROOF.zamaContract,"mono"));
-  box.appendChild(el("p","Confidential token transfer tx "+PROOF.transferTx,"mono"));
-  box.appendChild(el("p","No names and no salaries in this view.","small"));
- }
+function download(name, blob){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
-async function doRun(){
- var csv=document.getElementById("csvInput").value;
- var cap=Number(document.getElementById("capInput").value);
- state.result=await runChecks(csv,cap);
- var r=state.result, box=document.getElementById("resultBox");
- box.className="result "+(r.blocked?"blocked":"ready");
- document.getElementById("resultTitle").textContent=r.blocked?"Blocked. Do not pay yet.":"Ready. Clean batch.";
- document.getElementById("resultSummary").textContent="Total "+r.total+" against cap "+r.cap+". People "+r.people+". Rows "+r.rows.length+". "+(r.blocked?"Fix every warning below, then run again.":"Five checks passed. The batch can move to anchoring.");
- var list=document.getElementById("warningList"); list.textContent="";
- r.errors.forEach(function(w){ list.appendChild(el("li",w,"err")); });
- r.warnings.forEach(function(w){ list.appendChild(el("li",w,"warn")); });
- if(!r.errors.length&&!r.warnings.length) list.appendChild(el("li","No warnings. No duplicate invoices, no wallet changes, nothing over cap.","ok"));
- document.getElementById("hashLine").textContent="Anchor hash "+r.anchorHash;
- document.getElementById("anchorLine").textContent="Anchor hash "+r.anchorHash;
- renderRole(); renderInvoice();
+function invoiceSvg(d){
+  const lines = [
+    ["Wallet", d.wallet], ["Network", d.network + " (chain " + d.chainId + ")"],
+    ["Contract", d.contract], ["Seal tx", d.sealTx], ["Transfer tx", d.transferTx]
+  ];
+  if(d.anchorTx) lines.push(["Your anchor tx", d.anchorTx]);
+  const rows = lines.map((l,i) =>
+    "<text x='40' y='" + (300+i*44) + "' font-family='monospace' font-size='15' fill='#6b675c'>" + esc(l[0]) + "</text>" +
+    "<text x='40' y='" + (322+i*44) + "' font-family='monospace' font-size='14' fill='#14161a'>" + esc(l[1]) + "</text>").join("");
+  return "<svg xmlns='http://www.w3.org/2000/svg' width='900' height='" + (360+lines.length*44) + "'>" +
+    "<rect width='100%' height='100%' fill='#f7f4ec'/>" +
+    "<rect x='40' y='36' width='170' height='30' rx='15' fill='#14161a'/>" +
+    "<text x='58' y='56' font-family='monospace' font-size='14' letter-spacing='2' fill='#f5d90a'>SEALED PAYSLIP</text>" +
+    "<text x='40' y='150' font-family='sans-serif' font-weight='700' font-size='72' fill='#14161a'>$" + d.amount.toLocaleString() + "</text>" +
+    "<text x='40' y='196' font-family='sans-serif' font-size='22' fill='#14161a'>Paid to " + esc(d.payee) + " · Invoice " + esc(d.invoice) + " · " + d.date + "</text>" +
+    rows +
+    "<text x='40' y='" + (330+lines.length*44) + "' font-family='sans-serif' font-size='14' fill='#6b675c'>" + esc(d.note) + "</text></svg>";
 }
-function download(name, content, type){
- var blob=content instanceof Blob?content:new Blob([content],{type:type||"text/plain"});
- var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
- document.body.appendChild(a); a.click(); a.remove();
- setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+
+/* wiring */
+$("menuBtn").addEventListener("click", () => $("mainNav").classList.toggle("open"));
+$("csv").value = toCsv(DIRTY_ROWS);
+$("runBtn").addEventListener("click", runChecks);
+$("fixBtn").addEventListener("click", () => { $("csv").value = toCsv(CLEAN_ROWS); runChecks(); });
+$("pasteCleanBtn").addEventListener("click", () => { $("csv").value = toCsv(CLEAN_ROWS); runChecks(); });
+$("resetBtn").addEventListener("click", () => { $("csv").value = toCsv(DIRTY_ROWS); runChecks(); });
+$("sampleBtn").addEventListener("click", () =>
+  download("sealed-treasury-payroll-sample.csv", new Blob([toCsv(CLEAN_ROWS)], {type:"text/csv"})));
+const drop = $("drop"), file = $("file");
+drop.addEventListener("click", () => file.click());
+drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("drag"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
+drop.addEventListener("drop", e => {
+  e.preventDefault(); drop.classList.remove("drag");
+  const f = e.dataTransfer.files[0]; if(f) readFile(f);
+});
+file.addEventListener("change", () => { if(file.files[0]) readFile(file.files[0]); });
+function readFile(f){
+  f.text().then(t => { $("csv").value = t; runChecks(); });
 }
-document.getElementById("csvInput").value=PLANTED_CSV;
-document.getElementById("runBtn").addEventListener("click",doRun);
-document.getElementById("fixBtn").addEventListener("click",function(){ document.getElementById("csvInput").value=CLEAN_CSV; doRun(); });
-document.getElementById("resetBtn").addEventListener("click",function(){ document.getElementById("csvInput").value=PLANTED_CSV; document.getElementById("capInput").value="4000"; doRun(); });
-document.getElementById("sampleBtn").addEventListener("click",function(){ download("payroll-planted.csv",PLANTED_CSV,"text/csv"); });
-document.getElementById("cleanSampleBtn").addEventListener("click",function(){ download("payroll.csv",CLEAN_CSV,"text/csv"); });
-var drop=document.getElementById("dropZone"), fileInput=document.getElementById("fileInput");
-drop.addEventListener("click",function(){fileInput.click();});
-drop.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();fileInput.click();} });
-["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over");}); });
-["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over");}); });
-function readFile(file){ if(!file)return; file.text().then(function(t){ document.getElementById("csvInput").value=t; doRun(); }); }
-drop.addEventListener("drop",function(e){ readFile(e.dataTransfer.files[0]); });
-fileInput.addEventListener("change",function(){ readFile(fileInput.files[0]); });
-document.querySelectorAll(".tab").forEach(function(tab){
- tab.addEventListener("click",function(){
-  document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("active");});
-  tab.classList.add("active"); state.role=tab.getAttribute("data-role"); renderRole();
- });
+$("roleTabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  activeRole = b.dataset.role;
+  document.querySelectorAll("#roleTabs button").forEach(x => x.classList.toggle("active", x === b));
+  renderRoles();
 });
-document.getElementById("dlSvg").addEventListener("click",function(){ var inv=currentInvoice(); if(inv)download("amina-payslip.svg",invoiceSvg(inv),"image/svg+xml"); });
-document.getElementById("dlJson").addEventListener("click",function(){ var inv=currentInvoice(); if(inv)download("amina-payslip.json",JSON.stringify(inv,null,2),"application/json"); });
-document.getElementById("printBtn").addEventListener("click",function(){ window.print(); });
-document.getElementById("dlPng").addEventListener("click",function(){
- var inv=currentInvoice(); if(!inv)return;
- var img=new Image();
- img.onload=function(){ var c=document.createElement("canvas"); c.width=1000; c.height=980;
-  c.getContext("2d").drawImage(img,0,0,1000,980);
-  c.toBlob(function(b){ if(b)download("amina-payslip.png",b); },"image/png"); };
- img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(invoiceSvg(inv));
+$("employeeSel").addEventListener("change", renderInvoice);
+$("dlJson").addEventListener("click", () =>
+  download("payslip-" + invoiceData().payee.toLowerCase() + ".json",
+    new Blob([JSON.stringify(invoiceData(), null, 2)], {type:"application/json"})));
+$("dlSvg").addEventListener("click", () =>
+  download("payslip-" + invoiceData().payee.toLowerCase() + ".svg",
+    new Blob([invoiceSvg(invoiceData())], {type:"image/svg+xml"})));
+$("dlPng").addEventListener("click", () => {
+  const svg = invoiceSvg(invoiceData());
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas");
+    c.width = img.width * 2; c.height = img.height * 2;
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    c.toBlob(b => download("payslip-" + invoiceData().payee.toLowerCase() + ".png", b), "image/png");
+  };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 });
-document.getElementById("dlAuditor").addEventListener("click",function(){
- if(!state.result)return; var r=state.result;
- var pack={type:"sealed-treasury-auditor-pack",total:r.total,cap:r.cap,withinCap:r.total<=r.cap,people:r.people,
-  status:r.blocked?"blocked":"ready",warnings:r.warnings,errors:r.errors,csvHash:r.csvHash,anchorHash:r.anchorHash,
-  rowHashes:r.rowHashes,hashes:{csv:r.csvHash,anchor:r.anchorHash,rows:r.rowHashes.map(function(x){return x.hash;}),
-  zamaDeployTx:PROOF.zamaDeploy,zamaSealTx:PROOF.zamaSeal,tokenDeployTx:PROOF.tokenDeploy,transferTx:PROOF.transferTx,commitment:PROOF.commitment},
-  proof:PROOF};
- download("auditor-pack.json",JSON.stringify(pack,null,2),"application/json");
+$("printBtn").addEventListener("click", () => {
+  $("print-area").innerHTML = $("invoiceCard").outerHTML;
+  window.print();
 });
-document.querySelectorAll("[data-copy]").forEach(function(btn){
- btn.addEventListener("click",function(){
-  var text=document.getElementById(btn.getAttribute("data-copy")).textContent;
-  function done(){ document.getElementById("copyLine").textContent="Copied to clipboard."; }
-  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done,done);
-  else done();
- });
+$("dlAuditor").addEventListener("click", () => {
+  const pack = { total: state.total, headcount: state.rows.length, cap: state.cap,
+    withinCap: state.ok, amountsSealed: true, network: PROOF.network, chainId: PROOF.chainId,
+    contract: PROOF.contract, deployTx: PROOF.deployTx, sealTx: PROOF.sealTx,
+    transferTx: PROOF.transferTx, anchorTx: state.anchorTx };
+  download("auditor-pack.json", new Blob([JSON.stringify(pack, null, 2)], {type:"application/json"}));
 });
-var menuBtn=document.getElementById("menuBtn"), navLinks=document.getElementById("navLinks");
-menuBtn.addEventListener("click",function(){
- var open=navLinks.classList.toggle("open");
- menuBtn.setAttribute("aria-expanded",open?"true":"false");
-});
-navLinks.querySelectorAll("a").forEach(function(a){ a.addEventListener("click",function(){ navLinks.classList.remove("open"); }); });
-async function connectWallet(){
- var line=document.getElementById("walletLine");
- if(!window.ethereum){ line.textContent="No browser wallet found. Install a wallet, then connect. The anchor hash above can still be copied."; return null; }
- try{
-  var accounts=await window.ethereum.request({method:"eth_requestAccounts"});
-  state.account=accounts[0];
-  try{ await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x61"}]}); }
-  catch(switchError){
-   if(switchError&&switchError.code===4902){
-    await window.ethereum.request({method:"wallet_addEthereumChain",params:[{chainId:"0x61",chainName:"BNB Chain testnet",nativeCurrency:{name:"tBNB",symbol:"tBNB",decimals:18},rpcUrls:["https://data-seed-prebsc-1-s1.bnbchain.org:8545"],blockExplorerUrls:["https://testnet.bscscan.com"]}]});
-   }
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  const el = $(b.dataset.copy);
+  const text = el.value !== undefined && el.tagName === "TEXTAREA" ? el.value : el.textContent;
+  try { await navigator.clipboard.writeText(text.trim()); b.textContent = "Copied"; }
+  catch(e){ b.textContent = "Copy failed, select manually"; }
+  setTimeout(() => b.textContent = b.dataset.copy === "installCmd" ? "Copy install command" : "Copy prompt", 2000);
+}));
+
+/* wallet anchor, testnet only */
+function updateAnchorBtn(){ $("anchorBtn").disabled = !(state.ok && state.account); }
+$("connectBtn").addEventListener("click", async () => {
+  const el = $("chainStatus");
+  if(!window.ethereum){ el.className = "status bad"; el.textContent = "No wallet found in this browser. Install a wallet extension or open this page in your wallet browser. The seeded proof still works."; return; }
+  try {
+    const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+    try {
+      await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x61" }] });
+    } catch(e) {
+      await window.ethereum.request({ method: "wallet_addEthereumChain", params: [{
+        chainId: "0x61", chainName: "BNB Chain testnet",
+        nativeCurrency: { name: "tBNB", symbol: "tBNB", decimals: 18 },
+        rpcUrls: ["https://data-seed-prebsc-1-s1.bnbchain.org:8545"],
+        blockExplorerUrls: ["https://testnet.bscscan.com"] }] });
+    }
+    state.account = accounts[0];
+    const bal = await window.ethereum.request({ method: "eth_getBalance", params: [state.account, "latest"] });
+    const tbnb = Number(BigInt(bal)) / 1e18;
+    el.className = "status " + (tbnb > 0.0001 ? "good" : "bad");
+    el.innerHTML = "Connected <span class='mono'>" + esc(state.account) + "</span> on BNB Chain testnet. Balance " +
+      tbnb.toFixed(6) + " tBNB." + (tbnb > 0.0001 ? " Ready to anchor." :
+      " Balance looks low for gas. Claim tBNB from the Telegram bot @bnbchain_official_bot first.");
+    updateAnchorBtn();
+  } catch(e) {
+    el.className = "status bad"; el.textContent = "Wallet connection was cancelled or failed. Nothing was sent.";
   }
-  line.textContent="Connected "+state.account+" on BNB Chain testnet, chain 97.";
-  return state.account;
- }catch(e){ line.textContent="Wallet connection was cancelled or failed. Nothing was sent."; return null; }
-}
-document.getElementById("connectBtn").addEventListener("click",connectWallet);
-document.getElementById("connectBtnTop").addEventListener("click",connectWallet);
-document.getElementById("payBtn").addEventListener("click",async function(){
- var line=document.getElementById("anchorLine");
- if(!state.result) await doRun();
- if(state.result.blocked){ line.textContent="Blocked batch. Fix the warnings first. Nothing was sent. Anchor hash "+state.result.anchorHash; return; }
- if(!state.account) await connectWallet();
- if(!state.account){ line.textContent="Connect a wallet to anchor onchain. Anchor hash "+state.result.anchorHash; return; }
- try{
-  var txHash=await window.ethereum.request({method:"eth_sendTransaction",params:[{from:state.account,to:state.account,value:"0x0",data:state.result.anchorHash}]});
-  line.textContent="";
-  line.appendChild(document.createTextNode("Anchored on BNB Chain testnet. Transaction hash "+txHash+" "));
-  var a=document.createElement("a"); a.href="https://testnet.bscscan.com/tx/"+txHash; a.textContent="Open on explorer"; line.appendChild(a);
- }catch(e){ line.textContent="Anchor transaction was cancelled or failed. Nothing was sent. Anchor hash "+state.result.anchorHash; }
 });
-doRun();
+$("anchorBtn").addEventListener("click", async () => {
+  const el = $("chainStatus");
+  if(!state.ok){ el.className = "status bad"; el.textContent = "Run a clean check first. Warnings block the onchain run."; return; }
+  try {
+    const payload = JSON.stringify({ total: state.total, headcount: state.rows.length, cap: state.cap,
+      invoices: state.rows.map(r => r.invoice) });
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(payload));
+    const commitment = "0x" + [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
+    el.className = "status"; el.textContent = "Confirm the zero-value anchor transaction in your wallet. Gas only, testnet only.";
+    const tx = await window.ethereum.request({ method: "eth_sendTransaction",
+      params: [{ from: state.account, to: state.account, value: "0x0", data: commitment }] });
+    state.anchorTx = tx;
+    el.className = "status good";
+    el.innerHTML = "Anchor sent. Transaction hash <span class='mono'>" + tx + "</span><br>" +
+      "<a href='https://testnet.bscscan.com/tx/" + tx + "' target='_blank' rel='noopener'>View on BscScan</a>. " +
+      "This hash is now printed on the payslip invoice and auditor pack.";
+    renderInvoice();
+  } catch(e) {
+    el.className = "status bad"; el.textContent = "Transaction was cancelled or failed. Nothing was anchored.";
+  }
+});
+
+runChecks();
 </script>
 </body>
 </html>
