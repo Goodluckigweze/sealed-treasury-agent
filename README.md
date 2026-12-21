@@ -29,6 +29,7 @@ Encrypted cap 4000, five encrypted payslips, encrypted total at or under encrypt
 
 ```bash
 npm install @goodluckigweze/sealed-treasury-agent --registry=https://npm.pkg.github.com
+# No token route, same code: npm install github:Goodluckigweze/sealed-treasury-agent#clean-demo
 ```
 
 ```js
@@ -64,13 +65,15 @@ Amounts hidden, addresses and timing public. This is confidentiality, not full a
 ## Exact Muse steps
 
 1. Start a Muse chat and attach your payroll CSV file.
-2. Paste: Use the Sealed Treasury Agent package on the payroll CSV I attached. Install npm install @goodluckigweze/sealed-treasury-agent --registry=https://npm.pkg.github.com, read my CSV as text, run runPayrollWorkflow(csvText, { cap: 4000 }), list warnings and stop if not ok, otherwise show employer total and getRoleView for employee, auditor and public. Never show one person's amount to another.
+2. Paste: Use the Sealed Treasury Agent package on the payroll CSV I attached. Install npm install @goodluckigweze/sealed-treasury-agent --registry=https://npm.pkg.github.com
+# No token route, same code: npm install github:Goodluckigweze/sealed-treasury-agent#clean-demo, read my CSV as text, run runPayrollWorkflow(csvText, { cap: 4000 }), list warnings and stop if not ok, otherwise show employer total and getRoleView for employee, auditor and public. Never show one person's amount to another.
 3. Expected clean output: ok true, total 4000, headcount 5, auditorPack withinCap true amountsSealed true, employee Amina amount 1200, auditor and public views carry no individual amounts.
 
 ## Run it locally, web2 no agent needed
 
 ```bash
 npm install @goodluckigweze/sealed-treasury-agent --registry=https://npm.pkg.github.com
+# No token route, same code: npm install github:Goodluckigweze/sealed-treasury-agent#clean-demo
 npx sealed-treasury payroll.csv --cap 4000
 npx sealed-treasury payroll.csv --cap 4000 --employee Amina
 ```

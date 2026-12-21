@@ -171,6 +171,7 @@ footer{border-top:2px solid var(--ink);margin-top:60px;padding:28px 0;color:var(
 <p class="secsub">Copy, install, upload CSV, call one function. Warnings block sealing. Clean runs return payslips for the employer, auditor pack for the auditor, public view for everyone else.</p>
 <div class="copywrap"><button class="copybtn" id="copyInstall">Copy</button>
 <pre id="installCode">npm install @goodluckigweze/sealed-treasury-agent --registry=https://npm.pkg.github.com
+# No token route, same code: npm install github:Goodluckigweze/sealed-treasury-agent#clean-demo
 
 import { runPayrollWorkflow, getRoleView } from "@goodluckigweze/sealed-treasury-agent";
 
@@ -190,6 +191,7 @@ else {
 <pre id="promptCode">Use the Sealed Treasury Agent package on the payroll CSV I attached.
 
 1. Install it: npm install @goodluckigweze/sealed-treasury-agent --registry=https://npm.pkg.github.com
+# No token route, same code: npm install github:Goodluckigweze/sealed-treasury-agent#clean-demo
    Or run locally with no agent: npx sealed-treasury payroll.csv --cap 4000
 2. Read my attached CSV file as text.
 3. Run one call: runPayrollWorkflow(csvText, { cap: 4000 })
@@ -206,6 +208,7 @@ Employee Amina view: { role: "employee", name: "Amina", amount: 1200 }
 Auditor view has no individual amounts. Public view amounts sealed.</pre>
 <h3 class="serif" style="font-size:26px">Run locally, web2, no agent</h3>
 <pre>npm install @goodluckigweze/sealed-treasury-agent --registry=https://npm.pkg.github.com
+# No token route, same code: npm install github:Goodluckigweze/sealed-treasury-agent#clean-demo
 npx sealed-treasury payroll.csv --cap 4000
 npx sealed-treasury payroll.csv --cap 4000 --employee Amina</pre>
 <p class="secsub">Clean run prints ok true, total, auditor and public views. Warnings exit 1, nothing seals. GitHub Packages may ask npm for a GitHub read token even for public packages. This website demo needs no install, no token, no wallet. Full instructions for agents live in SKILL.md in the repo.</p>

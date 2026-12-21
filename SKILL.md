@@ -4,6 +4,7 @@ Install from the GitHub repo, then call one function with CSV text the user uplo
 
 ```bash
 npm install @goodluckigweze/sealed-treasury-agent --registry=https://npm.pkg.github.com
+# No token route, same code: npm install github:Goodluckigweze/sealed-treasury-agent#clean-demo
 ```
 
 ```js
