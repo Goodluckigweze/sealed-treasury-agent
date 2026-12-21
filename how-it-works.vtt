@@ -1,19 +1,19 @@
 WEBVTT
 
-00:00.000 --> 00:05.000
-Sealed Treasury. Private payroll. Public proof.
+00:00:00.300 --> 00:00:08.580
+This is Sealed Treasury Agent. Private payroll, public proof. Salaries stay sealed, and totals stay verifiable onchain.
 
-00:05.000 --> 00:12.000
-Upload a payroll CSV. The agent checks duplicates, wallet changes and the cap.
+00:00:08.930 --> 00:00:23.100
+Upload a payroll C S V, or paste the clean sample. The agent checks it in your browser. Here it blocks the run: a wallet changed, a duplicate invoice, and the total is over the four thousand dollar cap.
 
-00:12.000 --> 00:20.000
-Fix the planted problems. The clean batch is five people and a total of 4000.
+00:00:23.450 --> 00:00:40.350
+Fix the planted problems and the run seals clean: four thousand dollars, five people. The employer sees the run, Amina sees only her own twelve hundred dollar payslip, the auditor sees the total and cap only, and the public sees sealed amounts.
 
-00:20.000 --> 00:28.000
-Each role sees only what it should. Amina sees her payslip. The auditor sees totals and hashes.
+00:00:40.700 --> 00:00:50.580
+Every payslip downloads as a modern invoice image, or the original data file, with the contract and transaction hashes printed for verification.
 
-00:28.000 --> 00:36.000
-Download the payslip invoice with the confidential token transfer proof.
+00:00:50.930 --> 00:01:06.380
+On BNB Chain testnet, the Zama F H E run sealed the encrypted cap and payslips, and a small confidential token transfer moved one mock unit with only a hash commitment onchain. Both proofs are linked on the site.
 
-00:36.000 --> 00:44.000
-Anchor the batch hash on BNB Chain testnet. Testnet only, no real funds.
+00:01:06.730 --> 00:01:22.370
+Other agents install the package, read your C S V, and run the same workflow in one call. Amounts hidden, addresses and timing public. Testnet proof today, mainnet after audit. That is how Sealed Treasury Agent works.
