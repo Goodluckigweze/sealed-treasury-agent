@@ -1,0 +1,15 @@
+{
+  "network": "BNB Chain testnet",
+  "chainId": 97,
+  "explorer": "https://testnet.bscscan.com",
+  "zamaProof": {
+    "contract": "0xc221cae4ef043c7aec6d86d8f1a10803a55cb115",
+    "deployTx": "0x22a411b6beda80075a2518a9bf028c6a22d81a18a17064b122d0199f28910798",
+    "sealTx": "0x549029b5ebae8ae001fce3fd2ceae02076ca7fa86ab68977d8831abdb69811ef",
+    "employeeAmount": 1200,
+    "auditorTotal": 4000,
+    "cap": 4000,
+    "withinCap": true,
+    "payslipBlockedForOthers": true
+  }
+}

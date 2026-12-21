@@ -1,0 +1,25 @@
+{
+  "name": "sealed-treasury-agent",
+  "version": "1.0.0",
+  "description": "Private payroll. Public proof. Agent checks, role views, payslip invoices and testnet proof hashes.",
+  "main": "src/index.js",
+  "bin": {
+    "sealed-treasury": "bin/sealed-treasury.js"
+  },
+  "scripts": {
+    "test": "node --test test/run.test.js"
+  },
+  "license": "MIT",
+  "homepage": "https://goodluckigweze.github.io/sealed-treasury-agent/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Goodluckigweze/sealed-treasury-agent.git"
+  },
+  "keywords": [
+    "privacy",
+    "payroll",
+    "ai-agents",
+    "bnb-chain",
+    "zama"
+  ]
+}
