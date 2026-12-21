@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sealed Treasury Agent</title>
+<style>
+:root{--ink:#17130c;--paper:#f6efe3;--red:#b3261e;--gold:#c99700;--card:#fffaf0}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:var(--paper);color:var(--ink)}
+main{max-width:1080px;margin:auto;padding:48px 20px 72px}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font:700 12px system-ui;color:var(--red)}
+h1{font-size:clamp(42px,8vw,88px);line-height:.95;margin:14px 0}
+.lede{font-size:clamp(19px,3vw,27px);max-width:760px;line-height:1.35}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:34px 0}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
+.card b{font:700 13px system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.big{font-size:44px;margin:8px 0}
+a.btn{display:inline-block;background:var(--red);color:white;padding:14px 20px;border-radius:999px;text-decoration:none;font:700 16px system-ui;margin:6px 8px 6px 0}
+a.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+code,pre{background:#17130c;color:#f6efe3;border-radius:12px}pre{padding:18px;overflow:auto}
+.seal{width:92px;height:92px;border-radius:50%;background:var(--red);color:white;display:grid;place-items:center;font:700 13px system-ui;text-align:center;transform:rotate(-8deg)}
+.row{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+small{font-family:system-ui;line-height:1.5}
+</style></head><body><main>
+<div class="row"><div><p class="eyebrow">Private payroll for AI treasury agents</p>
+<h1>Pay people privately.<br>Prove the total.</h1></div><div class="seal">SEALED<br>PROOF</div></div>
+<p class="lede">The agent checks the pay list, seals every salary with Zama FHE, gives each person only their own payslip, and lets the auditor verify the total without seeing anyone pay.</p>
+<a class="btn" href="https://testnet.bscscan.com/address/0xc221cae4ef043c7aec6d86d8f1a10803a55cb115">See live Zama proof</a>
+<a class="btn ghost" href="https://github.com/Goodluckigweze/sealed-treasury-agent">Get the agent package</a>
+
+<section class="grid">
+<article class="card"><b>Encrypted cap</b><div class="big">$4,000</div><p>Total checked against cap while both stay encrypted on BNB testnet chain 97.</p></article>
+<article class="card"><b>Employee view</b><div class="big">$1,200</div><p>One employee decrypts only their own payslip.</p></article>
+<article class="card"><b>Auditor view</b><div class="big">$4,000</div><p>Auditor decrypts total and within cap true. Payslip access blocked.</p></article>
+<article class="card"><b>Public view</b><div class="big">Sealed</div><p>Amounts hidden. Addresses and timing public. No fake anonymity claim.</p></article>
+</section>
+
+<h2>Use it in Muse or any agent, one call</h2>
+<pre>npm install github:Goodluckigweze/sealed-treasury-agent#clean-proof
+
+import { runPayrollWorkflow } from "sealed-treasury-agent";
+const result = runPayrollWorkflow(csvText, { cap: 4000 });</pre>
+<p>Upload CSV with name, amount, wallet, invoice, lastWallet. The agent flags over cap, duplicate invoice and wallet changed before anything seals. Clean runs return payslips, auditor pack and public view.</p>
+
+<h2>Real life</h2>
+<div class="grid">
+<article class="card"><b>Web2 agency</b><p>Boss uploads a spreadsheet. Workers cannot see each other salary. Accountant gets total proof.</p></article>
+<article class="card"><b>Web3 DAO</b><p>Contributors stay private. Community auditor proves grant payroll total and cap.</p></article>
+<article class="card"><b>Fraud stop</b><p>Duplicate invoice and changed wallet warnings stop payroll fraud before money moves.</p></article>
+</div>
+<small>Testnet proof layer, no real funds moved. Contract 0xc221cae4ef043c7aec6d86d8f1a10803a55cb115. Mainnet business payments need security audit and legal review.</small>
+</main></body></html>
