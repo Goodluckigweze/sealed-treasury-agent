@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sealed Treasury Agent. Private payroll, public proof.</title>
+<meta name="description" content="Private payroll agent that seals salaries with Zama FHE, stops payroll fraud mistakes, proves the total to an auditor, and issues modern invoice payslips with onchain proof links.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0D10;--panel:#12161C;--panel2:#171D26;--text:#F4F1EA;--muted:#9AA3AF;--border:#232A33;--accent:#F5D90A;--accent-text:#0B0D10;--indigo:#8B9DFF;--green:#3DDC84;--red:#FF6B6B;--radius:18px;--pad:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+a{color:var(--accent)}h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 12px}
+h1{font-size:clamp(42px,7vw,76px)}h2{font-size:clamp(28px,4vw,42px)}p{color:var(--muted);margin:0 0 14px}
+.mono{font-family:"JetBrains Mono",monospace;word-break:break-all}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(11,13,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;max-width:1160px;margin:0 auto}
+.logo{display:flex;gap:10px;align-items:center;color:var(--text);text-decoration:none;font-weight:700}
+.seal-dot{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-text);display:grid;place-items:center;font-weight:700}
+.links{display:flex;gap:18px}.links a{color:var(--muted);text-decoration:none}.links a:hover{color:var(--text)}
+.menu-btn{display:none;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 14px}
+@media(max-width:760px){.links{display:none;position:absolute;top:58px;left:16px;right:16px;flex-direction:column;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px}.links.open{display:flex}.menu-btn{display:block}}
+section{padding:56px 0}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--accent);font-weight:700;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:var(--pad);transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);border-color:#39424F}
+.tag{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--indigo);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-text);border:0;border-radius:12px;padding:13px 20px;font-weight:700;cursor:pointer;text-decoration:none;font-size:15px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.badge{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);margin:4px 6px 4px 0}
+.badge b{color:var(--accent)}
+.sealed-amount{font-family:"JetBrains Mono",monospace;background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:10px 0;color:var(--muted)}
+.sealed-amount b{color:var(--accent)}
+.big-num{font-family:"Space Grotesk";font-size:44px;font-weight:700}
+.upload{border:2px dashed var(--red);border-radius:16px;padding:30px 18px;text-align:center;background:var(--panel2);cursor:pointer}
+.upload.drag{border-color:var(--accent)}
+textarea,input,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px;font-family:"JetBrains Mono",monospace;font-size:14px;margin:8px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tab{background:var(--panel2);color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:600}
+.tab.active{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.warnbox{border:1px solid var(--red);border-radius:14px;padding:16px;margin:12px 0;color:#FFD7D7}
+.okbox{border:1px solid var(--green);border-radius:14px;padding:16px;margin:12px 0;color:#D8FFE9}
+.notice{border:1px solid var(--indigo);border-radius:14px;padding:16px;margin:12px 0;background:var(--panel2)}
+pre{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;overflow:auto;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--text)}
+/* Invoice preview: modern invoice for web2 print and web3 proof */
+.invoice{background:linear-gradient(160deg,#151B24,#0E1218);border:1px solid var(--border);border-radius:22px;padding:28px;max-width:560px;margin:16px auto}
+.invoice-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:1px solid var(--border);padding-bottom:18px}
+.invoice-amount{font-family:"Space Grotesk";font-size:56px;font-weight:700;margin:18px 0 4px}
+.inv-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #1B222C}
+.inv-row span:first-child{color:var(--muted)}.inv-row span:last-child{text-align:right;font-weight:600}
+.proofbox{margin-top:18px;border:1px solid var(--border);border-radius:14px;padding:16px;background:rgba(245,217,10,.04)}
+footer{border-top:1px solid var(--border);padding:32px 0;color:var(--muted)}
+@media print{body{background:#fff;color:#111}nav,section:not(#invoiceSection),footer,.no-print{display:none!important}.invoice{border-color:#ccc;background:#fff;color:#111}.invoice p,.inv-row span:first-child{color:#444}}
+</style></head><body id="top">
+<nav><div class="nav-in">
+<a class="logo" href="#top"><span class="seal-dot">S</span> Sealed Treasury Agent</a>
+<button class="menu-btn" id="menuBtn" type="button">Menu</button>
+<div class="links" id="navLinks">
+<a href="#try">Try it now</a><a href="#invoiceSection">Invoice payslip</a><a href="#proof">Zama proof</a><a href="#how">How it works</a><a href="#agent">Agent package</a><a href="https://github.com/Goodluckigweze/sealed-treasury-agent">GitHub</a>
+</div></div></nav>
+
+<section><div class="wrap">
+<div class="eyebrow">Confidential payments, verifiable onchain</div>
+<h1>Private payroll.<br>Public proof.</h1>
+<p style="font-size:19px;max-width:720px">An AI treasury agent that checks your payroll CSV, seals every salary with Zama FHE, proves the total to an auditor, and issues a modern invoice payslip with the transaction hash on it.</p>
+<div class="row">
+<a class="btn" href="#try">Try it now: upload your CSV</a>
+<a class="btn ghost" href="#proof">See the live Zama proof</a>
+</div>
+<span class="badge">status <b>sealed</b></span><span class="badge">network <b>BNB Chain testnet</b></span><span class="badge">amounts <b>euint64</b></span>
+<div class="notice"><strong>Honest run labels.</strong> Uploading a CSV here runs the agent checks in your browser only. It does not create a new onchain transaction instantly. The Zama proof below is a separate seeded run already sealed onchain, and its hashes are printed on every invoice payslip so anyone can verify the mechanism. A per-upload onchain run needs your wallet signature, testnet gas and FHE encryption in the client. That button state is shown plainly in the run panel, never faked.</div>
+<div class="grid" style="margin-top:22px">
+<div class="card"><div class="tag">Encrypted</div><h3>What stays private</h3><p>Each salary, each balance, who earns what. A coworker cannot read your payslip. A rival cannot copy your payroll.</p><div class="sealed-amount">Amina · amount <b>sealed</b> · euint64</div><div class="sealed-amount">Efe · amount <b>sealed</b> · euint64</div></div>
+<div class="card"><div class="tag">Verifiable</div><h3>What anyone can check</h3><p>The run happened, the encrypted total stayed inside the encrypted cap, the auditor got the total only.</p><div class="sealed-amount">total <b>$4,000</b> · cap $4,000 · within cap <b>true</b></div><div class="sealed-amount">auditor payslip access <b>blocked</b></div></div>
+</div></div></section>
+
+<section id="try"><div class="wrap">
+<div class="eyebrow">Try it now</div>
+<h2>Upload a CSV. The agent checks it before anything seals.</h2>
+<p>Your CSV never leaves this browser. Columns: <span class="mono">name, amount, wallet, invoice, lastWallet</span>.</p>
+<div class="grid">
+<div class="card"><b>Step 1</b><p>Upload your payroll CSV, paste it, or use the clean sample.</p></div>
+<div class="card"><b>Step 2</b><p>Tap Run agent checks. Red warnings name the exact row to fix.</p></div>
+<div class="card"><b>Step 3</b><p>A clean run unlocks role views and the invoice payslip download.</p></div>
+</div>
+<div class="card" style="margin-top:16px">
+<div class="upload" id="drop"><strong>Upload your payroll CSV here</strong><p>Tap to choose a file, or drag and drop it here.</p></div>
+<input type="file" id="fileInput" accept=".csv,text/csv" hidden>
+<div class="row">
+<a class="btn ghost" href="examples/payroll.csv" download>Download sample CSV</a>
+<button class="btn ghost" id="pasteClean" type="button">Paste clean sample</button>
+<button class="btn ghost" id="resetBtn" type="button">Reset demo</button>
+</div>
+<textarea id="csvText" rows="7" aria-label="Payroll CSV text"></textarea>
+<label>Monthly cap (USD)<input id="capInput" type="number" value="4000" min="1" step="1"></label>
+<div class="row">
+<button class="btn" id="runBtn" type="button">Run agent checks</button>
+<button class="btn ghost" id="fixBtn" type="button">Fix planted problems</button>
+<button class="btn ghost" id="chainBtn" type="button" disabled title="Needs wallet signature, testnet gas and client FHE encryption">Onchain run for this CSV: wallet step required</button>
+</div>
+<p class="mono" id="chainState">run kind: browser check only · new transaction created: no · proof reference: seeded Zama run below</p>
+<div class="tabs" id="roleTabs">
+<button class="tab active" data-role="employer" type="button">Employer</button>
+<button class="tab" data-role="employee" type="button">Employee</button>
+<button class="tab" data-role="auditor" type="button">Auditor</button>
+<button class="tab" data-role="public" type="button">Public</button>
+</div>
+<div id="resultBox"><p>Run the agent checks to see warnings or the sealed result.</p></div>
+</div></div></section>
+
+<section id="invoiceSection"><div class="wrap">
+<div class="eyebrow">Invoice payslip</div>
+<h2>A modern invoice image, for web2 and web3.</h2>
+<p>Pick the employee, preview the invoice, then download it as a PNG image, an SVG image, or print it. Web2: amount, payee, invoice number and date, ready for an accountant or landlord. Web3: wallet, contract and seal transaction hash with explorer links on the same invoice.</p>
+<label style="max-width:420px;display:block">Employee<select id="employeeSelect"></select></label>
+<div class="invoice" id="invoiceCard"></div>
+<div class="row no-print" style="justify-content:center">
+<button class="btn" id="dlPng" type="button">Download invoice PNG</button>
+<button class="btn ghost" id="dlSvg" type="button">Download invoice SVG</button>
+<button class="btn ghost" id="printBtn" type="button">Print invoice</button>
+<button class="btn ghost" id="dlAuditor" type="button">Download auditor pack</button>
+</div>
+<p style="text-align:center" class="mono">The hash on the invoice is the seeded Zama proof run. Your CSV check created no new transaction, and the invoice says so.</p>
+</div></section>
+
+<section id="proof"><div class="wrap">
+<div class="eyebrow">Live proof</div>
+<h2>Zama FHE proof on BNB Chain testnet</h2>
+<p>Encrypted salaries, encrypted total, encrypted cap. The contract compares total against cap without decrypting either. This seeded run is real chain proof, not demo masking. It is separate from your browser CSV check above.</p>
+<div class="grid">
+<div class="card"><div class="tag">Contract</div><p class="mono"><a href="https://testnet.bscscan.com/address/0xc221cae4ef043c7aec6d86d8f1a10803a55cb115">0xc221cae4ef043c7aec6d86d8f1a10803a55cb115</a></p><p>SealedPayroll on chain 97.</p></div>
+<div class="card"><div class="tag">Employee view</div><div class="big-num">$1,200</div><p>Amina decrypts her own payslip. Nobody else can.</p></div>
+<div class="card"><div class="tag">Auditor view</div><div class="big-num">$4,000</div><p>Total decrypted, within cap true, payslip access blocked.</p></div>
+<div class="card"><div class="tag">Deploy transaction</div><p class="mono"><a href="https://testnet.bscscan.com/tx/0x22a411b6beda80075a2518a9bf028c6a22d81a18a17064b122d0199f28910798">0x22a411b6beda80075a2518a9bf028c6a22d81a18a17064b122d0199f28910798</a></p></div>
+<div class="card"><div class="tag">Seal transaction</div><p class="mono"><a href="https://testnet.bscscan.com/tx/0x549029b5ebae8ae001fce3fd2ceae02076ca7fa86ab68977d8831abdb69811ef">0x549029b5ebae8ae001fce3fd2ceae02076ca7fa86ab68977d8831abdb69811ef</a></p></div>
+<div class="card"><div class="tag">Machine readable</div><p><a href="deployment.json">deployment.json</a></p><p>Contract, transactions and decrypted proof values in one file.</p></div>
+</div></div></section>
+
+<section id="how"><div class="wrap">
+<div class="eyebrow">How it works</div>
+<h2>One job, done completely.</h2>
+<div class="grid">
+<div class="card"><div class="tag">Web2 agency</div><h3>Pay the team Friday</h3><p>An agency pays five remote workers $4,000 a month. The boss uploads a CSV like Excel. The agent flags a duplicate invoice, a changed wallet and a run over budget. Each worker gets a private invoice payslip. The accountant gets total-only proof.</p></div>
+<div class="card"><div class="tag">Web3 DAO</div><h3>Grant proof without salary leaks</h3><p>A DAO pays contributors from a grant. The community auditor proves total and cap compliance. Contributors decrypt only their own payslip. A rival cannot copy the payroll.</p></div>
+<div class="card"><div class="tag">Fraud stop</div><h3>Warnings before money moves</h3><p>Duplicate invoice INV-104 paid twice, a wallet quietly changed by a hacked email, a run over the encrypted cap. The agent stops the run and names the exact row to fix.</p></div>
+<div class="card"><div class="tag">Agent skill</div><h3>Other agents plug in</h3><p>Any treasury agent calls one function with a CSV and a cap, and gets warnings, payslips, invoice images and an auditor pack back. No FHE rebuild needed.</p></div>
+</div></div></section>
+
+<section id="agent"><div class="wrap">
+<div class="eyebrow">Agent package</div>
+<h2>Copy, install, upload CSV, done.</h2>
+<p>Published package: <span class="mono">@goodluckigweze/sealed-treasury-agent</span>. GitHub Packages needs a token, so the no-token route below installs the same code straight from the repo.</p>
+<div class="grid">
+<div class="card"><h3>Install and run locally</h3>
+<pre id="installCode">npm install github:Goodluckigweze/sealed-treasury-agent#clean-invoice
+npx sealed-treasury payroll.csv --cap 4000
+npx sealed-treasury payroll.csv --cap 4000 --employee Amina --invoice payslip.svg</pre>
+<button class="btn ghost" data-copy="installCode" type="button">Copy install</button>
+<p style="margin-top:14px">Package page: <a href="https://github.com/users/Goodluckigweze/packages/npm/package/sealed-treasury-agent">GitHub Packages</a>. Releases: <a href="https://github.com/Goodluckigweze/sealed-treasury-agent/releases">releases with tarballs</a>.</p></div>
+<div class="card"><h3>Use it with Muse or another agent</h3>
+<pre id="promptCode">Install the package with: npm install github:Goodluckigweze/sealed-treasury-agent#clean-invoice
+Read my attached payroll CSV. Import runPayrollWorkflow, getRoleView, buildPayslipInvoice and renderInvoiceSvg from "@goodluckigweze/sealed-treasury-agent". Run runPayrollWorkflow(csvText, { cap: 4000 }). If ok is false, list every warning and stop. If ok is true, show the employer total, the employee view for Amina, the auditor view and the public view, then build her invoice payslip and save the SVG image. Never reveal one person's amount to another role. State plainly that the CSV check is local and the transaction hash is the seeded Zama proof run.</pre>
+<button class="btn ghost" data-copy="promptCode" type="button">Copy prompt</button>
+<p style="margin-top:14px">Expected clean output: <span class="mono">ok true, total 4000, headcount 5, auditorPack withinCap true, amountsSealed true, Amina 1200, onchainTxCreated false</span>, with no individual amounts in auditor or public views.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="eyebrow">Judge test</div>
+<h2>Test it in four steps.</h2>
+<div class="grid">
+<div class="card"><h3>1. Break it</h3><p>The seeded demo loads with three planted problems: Amina wallet changed, duplicate invoice INV-104, total $4,500 over the $4,000 cap. Nothing seals.</p></div>
+<div class="card"><h3>2. Fix it</h3><p>Tap Fix planted problems, then Run agent checks. Total $4,000, five people, sealed, role views unlock.</p></div>
+<div class="card"><h3>3. Invoice it</h3><p>Pick an employee, preview the modern invoice, download the PNG. Amount, wallet, contract and seal transaction hash are on the image.</p></div>
+<div class="card"><h3>4. Check the chain</h3><p>Open the contract and seal transaction on the explorer, or read <a href="deployment.json">deployment.json</a>. Encrypted cap, employee decrypt, auditor total, auditor blocked from payslip.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Honest limits</h3>
+<p>Amounts hidden, addresses and timing public. This is confidentiality, not full anonymity. Testnet proof layer, no real funds moved. Mainnet business payments need security audit and legal review. Demo data is seeded, CSV checks run in your browser and create no new transaction, and saved payroll history needs the business backend. A per-upload onchain run needs a wallet signature, testnet gas and client-side FHE encryption, so the site labels that state instead of faking instant settlement.</p></div>
+</div></section>
+
+<footer><div class="wrap">
+<p>Sealed Treasury Agent. Private payroll, public proof.</p>
+<p><a href="https://github.com/Goodluckigweze/sealed-treasury-agent">GitHub repo</a> · <a href="deployment.json">deployment.json</a> · <a href="examples/payroll.csv">sample CSV</a> · <a href="https://testnet.bscscan.com/address/0xc221cae4ef043c7aec6d86d8f1a10803a55cb115">contract on explorer</a></p>
+</div></footer>
+<script type="module">
+import { runPayrollWorkflow, getRoleView, buildPayslipInvoice, renderInvoiceSvg, PROOF } from "./src/index.js";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const short = (h) => h && h.length > 18 ? h.slice(0,10) + "..." + h.slice(-8) : h;
+const CLEAN = ["name,amount,wallet,invoice,lastWallet",
+"Amina,1200,0x1111111111111111111111111111111111111111,INV-101,0x1111111111111111111111111111111111111111",
+"Bola,700,0x2222222222222222222222222222222222222222,INV-102,0x2222222222222222222222222222222222222222",
+"Chidi,900,0x3333333333333333333333333333333333333333,INV-103,0x3333333333333333333333333333333333333333",
+"Efe,800,0x4444444444444444444444444444444444444444,INV-104,0x4444444444444444444444444444444444444444",
+"Vendor,400,0x5555555555555555555555555555555555555555,INV-105,0x5555555555555555555555555555555555555555"].join("\n");
+const DIRTY = CLEAN.replace("Amina,1200,0x1111", "Amina,1200,0x9999").replace("INV-105", "INV-104").replace("Vendor,400", "Vendor,900");
+let result = null, role = "employer";
+$("menuBtn").addEventListener("click", () => $("navLinks").classList.toggle("open"));
+document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+  await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = "Copied";
+  setTimeout(() => b.textContent = b.textContent.replace("Copied", "Copy"), 1500);
+}));
+function currentInvoice() {
+  if (!result || !result.ok) return null;
+  return buildPayslipInvoice(result, $("employeeSelect").value || "Amina");
+}
+function renderInvoice() {
+  const inv = currentInvoice(), card = $("invoiceCard");
+  if (!inv) { card.innerHTML = "<p>Run a clean CSV check to unlock the invoice payslip.</p>"; return; }
+  card.innerHTML = `
+    <div class="invoice-head"><div><strong>Sealed Treasury Agent</strong><p style="margin:2px 0">Private payroll. Public proof.</p></div><span class="badge">status <b>SEALED</b></span></div>
+    <p style="margin-top:16px">Payslip invoice ${esc(inv.invoiceNo)} · ${esc(inv.date)}</p>
+    <div class="invoice-amount">$${inv.amountUsd.toLocaleString()}</div>
+    <div class="inv-row"><span>Payee</span><span>${esc(inv.to)}</span></div>
+    <div class="inv-row"><span>Wallet</span><span class="mono">${esc(short(inv.wallet))}</span></div>
+    <div class="inv-row"><span>From</span><span>${esc(inv.from)}</span></div>
+    <div class="inv-row"><span>Run kind</span><span>Browser check, no new tx</span></div>
+    <div class="proofbox"><strong>Onchain proof reference (seeded Zama run)</strong>
+      <p class="mono" style="margin-top:10px">network ${esc(inv.proof.network)} · chain ${inv.proof.chainId}</p>
+      <p class="mono">contract <a href="${inv.proof.contractExplorer}">${esc(short(inv.proof.contract))}</a></p>
+      <p class="mono">seal tx <a href="${inv.proof.sealTxExplorer}">${esc(short(inv.proof.sealTx))}</a></p>
+      <p class="mono" style="font-size:12px">${esc(inv.proof.sealTx)}</p>
+      <p>${esc(inv.note)}</p></div>`;
+}
+function render() {
+  const box = $("resultBox");
+  if (!result) { box.innerHTML = "<p>Run the agent checks to see warnings or the sealed result.</p>"; renderInvoice(); return; }
+  if (!result.ok) {
+    box.innerHTML = `<div class="warnbox"><strong>Blocked. Nothing seals until these are fixed:</strong></div>` +
+      result.warnings.map((w) => `<div class="sealed-amount">${esc(w.message)}</div>`).join("");
+    renderInvoice(); return;
+  }
+  const view = getRoleView(result, role, $("employeeSelect").value || "Amina");
+  let body = "";
+  if (role === "employer") body = `<div class="big-num">$${view.total.toLocaleString()}</div><p>${view.headcount} people · cap $${view.cap.toLocaleString()}</p>` +
+    view.payslips.map((p) => `<div class="sealed-amount">${esc(p.name)} · $${p.amount.toLocaleString()} · ${esc(p.invoice)} · <b>sealed</b></div>`).join("");
+  else if (role === "employee") body = view.amount ? `<div class="big-num">$${view.amount.toLocaleString()}</div><p>${esc(view.name)} payslip. Only this amount is visible in this view. Invoice below.</p>` : `<p>${esc(view.message || "")}</p>`;
+  else if (role === "auditor") body = `<div class="big-num">$${view.total.toLocaleString()}</div><p class="mono">headcount ${view.headcount} · cap $${view.cap.toLocaleString()} · withinCap ${view.withinCap} · amountsSealed ${view.amountsSealed}</p><p>No individual salary in this view.</p>`;
+  else body = `<div class="big-num">Sealed</div><p class="mono">headcount ${view.headcount} · amountsSealed ${view.amountsSealed}</p><p>Public sees the run happened. No total, no salaries.</p>`;
+  box.innerHTML = `<div class="okbox"><strong>Checked clean.</strong> Browser check only, no new transaction created. Role view: ${esc(role)}. Proof hash is the seeded Zama run.</div>` + body;
+  renderInvoice();
+}
+function run() {
+  result = runPayrollWorkflow($("csvText").value, { cap: Number($("capInput").value) });
+  const sel = $("employeeSelect"), prev = sel.value;
+  const names = result.ok ? result.payslips.map((p) => p.name) : ["Amina"];
+  sel.innerHTML = names.map((n) => `<option>${esc(n)}</option>`).join("");
+  if (names.includes(prev)) sel.value = prev;
+  render();
+}
+$("runBtn").addEventListener("click", run);
+$("fixBtn").addEventListener("click", () => { $("csvText").value = CLEAN; run(); });
+$("pasteClean").addEventListener("click", () => { $("csvText").value = CLEAN; run(); });
+$("resetBtn").addEventListener("click", () => { $("csvText").value = DIRTY; $("capInput").value = 4000; run(); });
+$("employeeSelect").addEventListener("change", render);
+document.querySelectorAll("#roleTabs .tab").forEach((t) => t.addEventListener("click", () => {
+  document.querySelectorAll("#roleTabs .tab").forEach((x) => x.classList.remove("active"));
+  t.classList.add("active"); role = t.dataset.role; render();
+}));
+const drop = $("drop"), fileInput = $("fileInput");
+drop.addEventListener("click", () => fileInput.click());
+drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("drag"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
+drop.addEventListener("drop", async (e) => { e.preventDefault(); drop.classList.remove("drag");
+  const f = e.dataTransfer.files[0]; if (f) { $("csvText").value = await f.text(); run(); } });
+fileInput.addEventListener("change", async () => { const f = fileInput.files[0]; if (f) { $("csvText").value = await f.text(); run(); } });
+function saveBlob(name, blob) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+$("dlSvg").addEventListener("click", () => { const inv = currentInvoice(); if (inv) saveBlob(`payslip-${inv.to.toLowerCase()}.svg`, new Blob([renderInvoiceSvg(inv)], { type: "image/svg+xml" })); });
+$("dlAuditor").addEventListener("click", () => { if (result && result.ok) saveBlob("auditor-pack.json", new Blob([JSON.stringify(getRoleView(result, "auditor"), null, 2)], { type: "application/json" })); });
+$("printBtn").addEventListener("click", () => window.print());
+$("dlPng").addEventListener("click", () => {
+  const inv = currentInvoice(); if (!inv) return;
+  const svg = renderInvoiceSvg(inv);
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement("canvas"); canvas.width = 1600; canvas.height = 2080;
+    const ctx = canvas.getContext("2d"); ctx.fillStyle = "#0B0D10"; ctx.fillRect(0, 0, 1600, 2080);
+    ctx.drawImage(img, 0, 0, 1600, 2080);
+    canvas.toBlob((blob) => saveBlob(`payslip-${inv.to.toLowerCase()}.png`, blob), "image/png");
+  };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+});
+$("csvText").value = DIRTY; run();
+</script>
+</body></html>
