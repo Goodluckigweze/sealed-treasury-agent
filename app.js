@@ -1,4 +1,4 @@
-const CAP=5000;
+const CAP=4000;
 let rows=[
 {name:"Amina · design",amount:1200,wallet:"0xAmina…41",lastWallet:"0xAmina…41",invoice:""},
 {name:"Chidi · engineering",amount:1050,wallet:"0xChidi…07",lastWallet:"0xChidi…07",invoice:""},
@@ -30,7 +30,7 @@ function download(name,obj){const a=document.createElement("a");a.href=URL.creat
 $("payslipBtn").onclick=()=>download("amina-payslip.json",{employee:"Amina",amount:sealed?1200:"seal first",month:"December",employer:"Agency",proof:"included in sealed run, coworkers hidden"});
 $("auditBtn").onclick=()=>download("auditor-proof-pack.json",{total:total(),headcount:rows.length,cap:CAP,capResult:total()<=CAP?"PASS":"FAIL",date:new Date().toISOString(),individualAmounts:"sealed",hashes:["0xsealed…demo"]});
 $("csv").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const lines=t.trim().split(/\n/).slice(1);const parsed=lines.map(l=>{const[name,amount,wallet,invoice]=l.split(",");return{name:name||"Payee",amount:+amount||0,wallet:wallet||"",lastWallet:wallet||"",invoice:invoice||""}}).filter(r=>r.amount>0);if(parsed.length){rows=parsed;sealed=false;renderList();check();renderRole()}})};
-const clips=[["Budget cap stop","Boss sets $5,000 cap.","Pay list totals $5,450.","Agent stops run before money moves.","Fix row, total $4,000, pass."],
+const clips=[["Budget cap stop","Boss sets $4,000 cap.","Pay list totals $5,450.","Agent stops run before money moves.","Fix row, total $4,000, pass."],
 ["Duplicate invoice","Vendor INV-104 appears twice.","Agent matches invoice history.","Second payment blocked.","Company keeps $450."],
 ["Wallet change warning","Tunde wallet differs from last month.","Agent asks confirm with person.","Hacked email trick caught.","Pay only after confirmation."],
 ["Private payslip","Amina opens her receipt.","She sees $1,200 only.","Coworker pay stays sealed.","Income proof without exposure."],
