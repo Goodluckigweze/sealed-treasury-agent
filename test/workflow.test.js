@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { runPayrollWorkflow, getRoleView, buildPayslipInvoice, renderInvoiceSvg, PROOF } from "../src/index.js";
+import { runPayrollWorkflow, getRoleView, buildPayslipInvoice, renderInvoiceSvg, buildAuditorPack, PROOF } from "../src/index.js";
 
 const clean = `name,amount,wallet,invoice,lastWallet
 Amina,1200,0x1111111111111111111111111111111111111111,INV-101,0x1111111111111111111111111111111111111111
@@ -49,4 +49,18 @@ test("wallet changed and bad amount flagged", () => {
   const csv = clean.replace("Amina,1200,0x1111", "Amina,12.5,0x9999");
   const r = runPayrollWorkflow(csv, { cap: 4000 });
   assert.ok(r.warnings.some((w) => w.code === "bad_amount"));
+});
+
+test("anchor invoice and auditor pack carry every hash", () => {
+  const r = runPayrollWorkflow(clean, { cap: 4000 });
+  const anchor = "0x" + "ab".repeat(32);
+  const inv = buildPayslipInvoice(r, "Amina", { anchorTx: anchor, commitment: "cd".repeat(32) });
+  assert.equal(inv.anchorTx, anchor); assert.equal(inv.onchainTxCreated, true);
+  assert.ok(renderInvoiceSvg(inv).includes("your anchor tx"));
+  const pack = buildAuditorPack(r, { anchorTx: anchor, commitment: "cd".repeat(32) });
+  assert.equal(pack.hashes.anchorTx, anchor);
+  assert.equal(pack.hashes.sealTx, PROOF.sealTx);
+  assert.equal(pack.hashes.deployTx, PROOF.deployTx);
+  assert.equal(pack.individualAmountsIncluded, false);
+  assert.equal(JSON.stringify(pack).includes("1200"), false);
 });

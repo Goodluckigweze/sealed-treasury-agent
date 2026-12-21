@@ -6,6 +6,10 @@ An AI treasury agent that checks a payroll CSV, seals salaries with Zama FHE on 
 
 Live site: https://goodluckigweze.github.io/sealed-treasury-agent/
 
+## Run the payment onchain now
+
+On the live site, after a clean CSV check, tap Connect wallet (BNB testnet), then Run payment onchain now. Your wallet signs a zero-value anchor transaction on BNB Chain testnet carrying only a hash commitment of the run, no names and no amounts. The transaction hash appears on the site instantly, then confirmation, and the hash is printed on the invoice payslip PNG, the payslip JSON original, and the auditor pack with every hash. Gas guard: the wallet needs a little tBNB, claim from the Telegram bot @bnbchain_official_bot. No real funds, no mainnet.
+
 ## Honest run labels
 
 Uploading a CSV on the site, or calling the package, runs the agent checks locally in the browser or Node. It does not create a new onchain transaction instantly.

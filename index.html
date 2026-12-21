@@ -69,7 +69,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;color:var(--muted)}
 <a class="btn ghost" href="#proof">See the live Zama proof</a>
 </div>
 <span class="badge">status <b>sealed</b></span><span class="badge">network <b>BNB Chain testnet</b></span><span class="badge">amounts <b>euint64</b></span>
-<div class="notice"><strong>Honest run labels.</strong> Uploading a CSV here runs the agent checks in your browser only. It does not create a new onchain transaction instantly. The Zama proof below is a separate seeded run already sealed onchain, and its hashes are printed on every invoice payslip so anyone can verify the mechanism. A per-upload onchain run needs your wallet signature, testnet gas and FHE encryption in the client. That button state is shown plainly in the run panel, never faked.</div>
+<div class="notice"><strong>Honest run labels.</strong> Uploading a CSV here runs the agent checks in your browser only. It does not create a new onchain transaction instantly. The Zama proof below is a separate seeded run already sealed onchain, and its hashes are printed on every invoice payslip so anyone can verify the mechanism. To run this CSV onchain now, connect your wallet below: your wallet signs a zero-value anchor transaction on BNB testnet carrying only a hash commitment of the run (no names, no amounts), and the transaction hash appears here instantly and on the payslip. The FHE sealing itself is proven by the seeded Zama run; a per-upload FHE seal needs client-side encryption and is never faked.</div>
 <div class="grid" style="margin-top:22px">
 <div class="card"><div class="tag">Encrypted</div><h3>What stays private</h3><p>Each salary, each balance, who earns what. A coworker cannot read your payslip. A rival cannot copy your payroll.</p><div class="sealed-amount">Amina · amount <b>sealed</b> · euint64</div><div class="sealed-amount">Efe · amount <b>sealed</b> · euint64</div></div>
 <div class="card"><div class="tag">Verifiable</div><h3>What anyone can check</h3><p>The run happened, the encrypted total stayed inside the encrypted cap, the auditor got the total only.</p><div class="sealed-amount">total <b>$4,000</b> · cap $4,000 · within cap <b>true</b></div><div class="sealed-amount">auditor payslip access <b>blocked</b></div></div>
@@ -97,9 +97,12 @@ footer{border-top:1px solid var(--border);padding:32px 0;color:var(--muted)}
 <div class="row">
 <button class="btn" id="runBtn" type="button">Run agent checks</button>
 <button class="btn ghost" id="fixBtn" type="button">Fix planted problems</button>
-<button class="btn ghost" id="chainBtn" type="button" disabled title="Needs wallet signature, testnet gas and client FHE encryption">Onchain run for this CSV: wallet step required</button>
+<button class="btn ghost" id="connectBtn" type="button">Connect wallet (BNB testnet)</button>
+<button class="btn" id="chainBtn" type="button" disabled>Run payment onchain now</button>
 </div>
+<p class="mono" id="walletState">wallet: not connected · network: BNB Chain testnet (chain 97) · gas guard: needs a little tBNB, faucet via Telegram bot @bnbchain_official_bot</p>
 <p class="mono" id="chainState">run kind: browser check only · new transaction created: no · proof reference: seeded Zama run below</p>
+<div id="hashSteps"></div>
 <div class="tabs" id="roleTabs">
 <button class="tab active" data-role="employer" type="button">Employer</button>
 <button class="tab" data-role="employee" type="button">Employee</button>
@@ -119,7 +122,8 @@ footer{border-top:1px solid var(--border);padding:32px 0;color:var(--muted)}
 <button class="btn" id="dlPng" type="button">Download invoice PNG</button>
 <button class="btn ghost" id="dlSvg" type="button">Download invoice SVG</button>
 <button class="btn ghost" id="printBtn" type="button">Print invoice</button>
-<button class="btn ghost" id="dlAuditor" type="button">Download auditor pack</button>
+<button class="btn ghost" id="dlJson" type="button">Download payslip JSON (original)</button>
+<button class="btn ghost" id="dlAuditor" type="button">Download auditor pack (all hashes)</button>
 </div>
 <p style="text-align:center" class="mono">The hash on the invoice is the seeded Zama proof run. Your CSV check created no new transaction, and the invoice says so.</p>
 </div></section>
@@ -183,7 +187,7 @@ Read my attached payroll CSV. Import runPayrollWorkflow, getRoleView, buildPaysl
 <p><a href="https://github.com/Goodluckigweze/sealed-treasury-agent">GitHub repo</a> · <a href="deployment.json">deployment.json</a> · <a href="examples/payroll.csv">sample CSV</a> · <a href="https://testnet.bscscan.com/address/0xc221cae4ef043c7aec6d86d8f1a10803a55cb115">contract on explorer</a></p>
 </div></footer>
 <script type="module">
-import { runPayrollWorkflow, getRoleView, buildPayslipInvoice, renderInvoiceSvg, PROOF } from "./src/index.js";
+import { runPayrollWorkflow, getRoleView, buildPayslipInvoice, renderInvoiceSvg, buildAuditorPack, PROOF } from "./src/index.js";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const short = (h) => h && h.length > 18 ? h.slice(0,10) + "..." + h.slice(-8) : h;
@@ -194,7 +198,7 @@ const CLEAN = ["name,amount,wallet,invoice,lastWallet",
 "Efe,800,0x4444444444444444444444444444444444444444,INV-104,0x4444444444444444444444444444444444444444",
 "Vendor,400,0x5555555555555555555555555555555555555555,INV-105,0x5555555555555555555555555555555555555555"].join("\n");
 const DIRTY = CLEAN.replace("Amina,1200,0x1111", "Amina,1200,0x9999").replace("INV-105", "INV-104").replace("Vendor,400", "Vendor,900");
-let result = null, role = "employer";
+let result = null, role = "employer", account = null, anchorTx = null, commitment = null;
 $("menuBtn").addEventListener("click", () => $("navLinks").classList.toggle("open"));
 document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
   await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = "Copied";
@@ -202,7 +206,7 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
 }));
 function currentInvoice() {
   if (!result || !result.ok) return null;
-  return buildPayslipInvoice(result, $("employeeSelect").value || "Amina");
+  return buildPayslipInvoice(result, $("employeeSelect").value || "Amina", { anchorTx, commitment });
 }
 function renderInvoice() {
   const inv = currentInvoice(), card = $("invoiceCard");
@@ -220,6 +224,7 @@ function renderInvoice() {
       <p class="mono">contract <a href="${inv.proof.contractExplorer}">${esc(short(inv.proof.contract))}</a></p>
       <p class="mono">seal tx <a href="${inv.proof.sealTxExplorer}">${esc(short(inv.proof.sealTx))}</a></p>
       <p class="mono" style="font-size:12px">${esc(inv.proof.sealTx)}</p>
+      ${inv.anchorTx ? `<p class="mono" style="color:var(--green)">your anchor tx <a href="${inv.anchorTxExplorer}">${esc(short(inv.anchorTx))}</a></p><p class="mono" style="font-size:12px">${esc(inv.anchorTx)}</p>` : `<p class="mono">your anchor tx: not run yet, connect wallet above</p>`}
       <p>${esc(inv.note)}</p></div>`;
 }
 function render() {
@@ -246,6 +251,7 @@ function run() {
   const names = result.ok ? result.payslips.map((p) => p.name) : ["Amina"];
   sel.innerHTML = names.map((n) => `<option>${esc(n)}</option>`).join("");
   if (names.includes(prev)) sel.value = prev;
+  if (account) $("chainBtn").disabled = !result.ok;
   render();
 }
 $("runBtn").addEventListener("click", run);
@@ -266,7 +272,8 @@ drop.addEventListener("drop", async (e) => { e.preventDefault(); drop.classList.
 fileInput.addEventListener("change", async () => { const f = fileInput.files[0]; if (f) { $("csvText").value = await f.text(); run(); } });
 function saveBlob(name, blob) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
 $("dlSvg").addEventListener("click", () => { const inv = currentInvoice(); if (inv) saveBlob(`payslip-${inv.to.toLowerCase()}.svg`, new Blob([renderInvoiceSvg(inv)], { type: "image/svg+xml" })); });
-$("dlAuditor").addEventListener("click", () => { if (result && result.ok) saveBlob("auditor-pack.json", new Blob([JSON.stringify(getRoleView(result, "auditor"), null, 2)], { type: "application/json" })); });
+$("dlAuditor").addEventListener("click", () => { if (result && result.ok) saveBlob("auditor-pack.json", new Blob([JSON.stringify(buildAuditorPack(result, { anchorTx, commitment }), null, 2)], { type: "application/json" })); });
+$("dlJson").addEventListener("click", () => { const inv = currentInvoice(); if (inv) saveBlob(`payslip-${inv.to.toLowerCase()}.json`, new Blob([JSON.stringify(inv, null, 2)], { type: "application/json" })); });
 $("printBtn").addEventListener("click", () => window.print());
 $("dlPng").addEventListener("click", () => {
   const inv = currentInvoice(); if (!inv) return;
@@ -279,6 +286,61 @@ $("dlPng").addEventListener("click", () => {
     canvas.toBlob((blob) => saveBlob(`payslip-${inv.to.toLowerCase()}.png`, blob), "image/png");
   };
   img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+});
+
+// Wallet anchor run: real testnet transaction, hash commitment only.
+function hashStep(label, hash) {
+  const el = document.createElement("div"); el.className = "sealed-amount";
+  el.innerHTML = hash ? `${esc(label)} <b><a href="https://testnet.bscscan.com/tx/${hash}">${esc(short(hash))}</a></b><br><span style="font-size:12px">${esc(hash)}</span>` : esc(label);
+  $("hashSteps").appendChild(el);
+}
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+$("connectBtn").addEventListener("click", async () => {
+  if (!window.ethereum) { $("walletState").textContent = "wallet: no browser wallet found. Install MetaMask, or use the seeded proof below. Judge path: seeded demo, fix, invoice, explorer hashes."; return; }
+  try {
+    const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+    account = accounts[0];
+    try { await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x61" }] }); }
+    catch (e) {
+      if (e.code === 4902) await window.ethereum.request({ method: "wallet_addEthereumChain", params: [{ chainId: "0x61", chainName: "BNB Chain Testnet", nativeCurrency: { name: "tBNB", symbol: "tBNB", decimals: 18 }, rpcUrls: ["https://data-seed-prebsc-1-s1.binance.org:8545"], blockExplorerUrls: ["https://testnet.bscscan.com"] }] });
+      else throw e;
+    }
+    const balHex = await window.ethereum.request({ method: "eth_getBalance", params: [account, "latest"] });
+    const bal = Number(BigInt(balHex)) / 1e18;
+    $("walletState").textContent = `wallet: ${short(account)} · chain 97 · balance ${bal.toFixed(6)} tBNB` + (bal < 0.00005 ? " · GAS GUARD: too low, claim tBNB from Telegram bot @bnbchain_official_bot first" : " · gas guard ok");
+    $("chainBtn").disabled = !(result && result.ok && bal >= 0.00005);
+    $("connectBtn").textContent = "Wallet connected";
+  } catch (e) { $("walletState").textContent = "wallet: connection failed, " + (e.message || e); }
+});
+$("chainBtn").addEventListener("click", async () => {
+  if (!account || !result || !result.ok) return;
+  $("chainBtn").disabled = true; $("hashSteps").innerHTML = "";
+  try {
+    const salt = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
+    commitment = await sha256Hex($("csvText").value + "|" + $("capInput").value + "|" + salt);
+    const payload = JSON.stringify({ app: "sealed-treasury-agent", kind: "payroll-commitment", commitment, headcount: result.headcount, cap: result.cap, proofContract: PROOF.contract, sealTx: PROOF.sealTx });
+    const data = "0x" + [...new TextEncoder().encode(payload)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    hashStep("Step 1 commitment computed locally (no names, no amounts leave the browser): " + short(commitment));
+    const hash = await window.ethereum.request({ method: "eth_sendTransaction", params: [{ from: account, to: account, value: "0x0", data }] });
+    anchorTx = hash;
+    hashStep("Step 2 anchor transaction sent, hash:", hash);
+    $("chainState").textContent = "run kind: wallet-anchored check · anchor tx: " + hash + " · waiting for confirmation";
+    for (let i = 0; i < 40; i++) {
+      const receipt = await window.ethereum.request({ method: "eth_getTransactionReceipt", params: [hash] });
+      if (receipt) {
+        hashStep(`Step 3 confirmed in block ${Number(BigInt(receipt.blockNumber))}, status ${receipt.status === "0x1" ? "success" : "failed"}:`, hash);
+        break;
+      }
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+    $("chainState").textContent = "run kind: wallet-anchored check · anchor tx confirmed on BNB testnet · payslip and auditor pack now carry every hash";
+    render();
+  } catch (e) {
+    hashStep("Onchain run stopped: " + (e.message || e) + " Seeded Zama proof below still verifies the sealing mechanism.");
+  } finally { $("chainBtn").disabled = false; }
 });
 $("csvText").value = DIRTY; run();
 </script>

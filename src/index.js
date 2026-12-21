@@ -127,8 +127,11 @@ export function buildPayslipInvoice(result, employeeName, options = {}) {
     currency: "USD",
     status: "Checked locally. Amount sealed in the proof run.",
     runKind: "browser-or-local-check",
-    onchainTxCreated: false,
-    note: "This CSV check ran locally and created no new transaction. The hashes below are the seeded Zama FHE proof run on BNB Chain testnet, shown so anyone can verify the sealing mechanism onchain.",
+    onchainTxCreated: Boolean(options.anchorTx),
+    note: options.anchorTx ? "Your wallet anchored a hash commitment of this CSV run on BNB Chain testnet (anchor tx below, no names or amounts in the transaction data). The Zama hashes are the seeded FHE proof run that verifies the sealing mechanism." : "This CSV check ran locally and created no new transaction. The hashes below are the seeded Zama FHE proof run on BNB Chain testnet, shown so anyone can verify the sealing mechanism onchain.",
+    anchorTx: options.anchorTx || null,
+    anchorTxExplorer: options.anchorTx ? `https://testnet.bscscan.com/tx/${options.anchorTx}` : null,
+    commitment: options.commitment || null,
     proof: {
       network: PROOF.network, chainId: PROOF.chainId,
       contract: PROOF.contract, contractExplorer: PROOF.contractExplorer,
@@ -163,10 +166,34 @@ ${rows}
 <text x="64" y="618" font-family="monospace" font-size="16" fill="#9AA3AF">contract ${esc(short(inv.proof.contract))}</text>
 <text x="64" y="654" font-family="monospace" font-size="16" fill="#F5D90A">seal tx ${esc(short(inv.proof.sealTx))}</text>
 <text x="64" y="690" font-family="monospace" font-size="13" fill="#9AA3AF">${esc(inv.proof.sealTx)}</text>
+${inv.anchorTx ? `<text x="64" y="716" font-family="monospace" font-size="16" fill="#3DDC84">your anchor tx ${esc(short(inv.anchorTx))}</text>` : ""}
 <text x="64" y="742" font-family="Arial" font-size="16" fill="#9AA3AF">This CSV check ran locally and created no new</text>
 <text x="64" y="768" font-family="Arial" font-size="16" fill="#9AA3AF">transaction. Hashes verify the sealing mechanism.</text>
 <text x="64" y="828" font-family="Arial" font-size="16" fill="#9AA3AF">Amounts hidden, addresses and timing public.</text>
 <text x="64" y="854" font-family="Arial" font-size="16" fill="#9AA3AF">Confidentiality, not full anonymity. Testnet proof.</text>
 <text x="64" y="944" font-family="monospace" font-size="14" fill="#9AA3AF">goodluckigweze.github.io/sealed-treasury-agent</text>
 </svg>`;
+}
+
+// Auditor pack with every transaction hash, professional and complete.
+export function buildAuditorPack(result, options = {}) {
+  if (!result || !result.ok) return null;
+  return {
+    kind: "sealed-treasury-auditor-pack",
+    date: options.date || new Date().toISOString().slice(0, 10),
+    total: result.total, headcount: result.headcount, cap: result.cap,
+    withinCap: result.total <= result.cap, amountsSealed: true,
+    individualAmountsIncluded: false,
+    runKind: options.anchorTx ? "wallet-anchored-check" : "browser-or-local-check",
+    commitment: options.commitment || null,
+    hashes: {
+      anchorTx: options.anchorTx || null,
+      anchorTxExplorer: options.anchorTx ? `https://testnet.bscscan.com/tx/${options.anchorTx}` : null,
+      contract: PROOF.contract, contractExplorer: PROOF.contractExplorer,
+      deployTx: PROOF.deployTx, deployTxExplorer: PROOF.deployTxExplorer,
+      sealTx: PROOF.sealTx, sealTxExplorer: PROOF.sealTxExplorer,
+      network: PROOF.network, chainId: PROOF.chainId,
+    },
+    note: "Anchor tx (when present) is your wallet transaction carrying only a hash commitment, no names or amounts. Deploy and seal hashes are the seeded Zama FHE proof run.",
+  };
 }
