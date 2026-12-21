@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sealed Treasury Agent · Private payroll, public proof</title>
+<meta name="description" content="An AI treasury agent that runs private payroll inside encrypted budget rules, proves the total to an auditor, and reveals each amount only to the person paid.">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><a class="brand" href="#top"><span class="sealmark">S</span> Sealed Treasury Agent</a>
+<nav><a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#business">For business</a><a href="#dao">For DAOs</a><a href="#agents">For agents</a><a href="#limits">Privacy limits</a></nav></header>
+<main id="top">
+<section class="hero"><div>
+<p class="kicker">Private payroll. Public proof.</p>
+<h1>Pay your team.<br>Seal every salary.<br><em>Prove the total.</em></h1>
+<p class="lede">An AI treasury agent checks the pay run, stops fraud mistakes, seals each amount, gives every person a private payslip, and gives your auditor the total only.</p>
+<div class="cta"><a class="btn" href="#demo">Try the seeded demo</a><a class="btn ghost" href="#agents">Install the agent package</a></div>
+<p class="note">Testnet demo. No signup, no wallet, no real funds. Amounts hidden, addresses and timing public.</p></div>
+<div class="ledger" aria-label="Sealed payroll ledger preview"><div class="ledgerhead"><span>December pay run</span><span class="stamp" id="heroStamp">CHECKING</span></div>
+<div class="row"><span>Amina · design</span><b class="amt">$1,200</b></div><div class="row"><span>Chidi · engineering</span><b class="amt">$1,050</b></div>
+<div class="row"><span>Funmi · operations</span><b class="amt">$700</b></div><div class="row"><span>Vendor · INV-104</span><b class="amt">$450</b></div>
+<div class="row total"><span>Auditor sees total</span><b>$4,000 · 5 people</b></div>
+<p class="small">Tap Seal in the demo and watch salaries disappear while proof stays.</p></div></section>
+
+<section id="demo" class="section"><h2>Live demo: one agency, one pay run</h2>
+<p class="sub">Lagos agency, five remote workers, one vendor, monthly cap $5,000. Three problems are planted. The agent must catch them before money moves.</p>
+<div class="demo">
+<div class="panel"><h3>1 · Pay list</h3><div id="paylist"></div>
+<label class="upload">Upload your own CSV <input type="file" id="csv" accept=".csv"></label>
+<p class="small">CSV columns: name, amount, wallet, invoice. Checked in your browser, never uploaded.</p>
+<button class="btn" id="checkBtn">Agent, check this run</button></div>
+<div class="panel"><h3>2 · Agent checks</h3><div id="checks"><p class="small">Press check. The agent looks for over-cap totals, duplicate invoices, and wallets changed since last month.</p></div>
+<button class="btn sealbtn" id="sealBtn" disabled>Approve once and seal</button><p id="sealStatus" class="small"></p></div>
+</div>
+<div class="panel roles"><h3>3 · Who sees what</h3>
+<div class="tabs" role="tablist">
+<button data-role="employer" class="tab active">Employer</button><button data-role="employee" class="tab">Employee</button>
+<button data-role="auditor" class="tab">Auditor</button><button data-role="public" class="tab">Public</button></div>
+<div id="roleView"></div>
+<div class="cta"><button class="btn ghost" id="payslipBtn">Download my payslip</button><button class="btn ghost" id="auditBtn">Download auditor proof pack</button></div>
+</div></section>
+
+<section id="how" class="section"><h2>How it works, feature by feature</h2>
+<p class="sub">Short guided clips. Press play on each one, it steps through the real screen states.</p>
+<div class="clips" id="clips"></div></section>
+
+<section id="business" class="section split"><div><h2>For web2 business</h2>
+<p>A restaurant group owner uploads a spreadsheet on Friday. The agent flags a duplicate manager bonus, a changed bank wallet, and a total over budget. She fixes one row, approves on her phone, managers get private receipts, her accountant gets the total only.</p>
+<p>No crypto lesson on the first screen. Buttons say upload, check, approve, payslips, audit proof.</p></div>
+<div class="card"><h3>What the owner saves</h3><ul><li>Salary fights when staff compare pay on chain</li><li>Duplicate contractor payments</li><li>Payroll fraud from a hacked email with a new wallet</li><li>Hours of spreadsheet checking every month</li></ul></div></section>
+
+<section id="dao" class="section split"><div><h2>For web3 DAOs and grant teams</h2>
+<p>A DAO pays eight contributors from a grant. The community wants proof funds were not stolen. Contributors do not want salaries public. The auditor view proves $6,300 paid, eight people, cap respected. Each contributor opens only their own payslip.</p>
+<p>Transparency for the treasury. Privacy for the people. That fight ends.</p></div>
+<div class="card"><h3>Proof pack contains</h3><ul><li>Total paid and headcount</li><li>Budget cap result, pass or fail</li><li>Date and transaction hashes</li><li>No individual amounts</li></ul></div></section>
+
+<section id="agents" class="section"><h2>For other AI agents</h2>
+<p class="sub">Publish once, every treasury agent gains private payroll. Copy a tab, call the tool, get warnings and proof back.</p>
+<div class="tabs"><button class="tab active" data-copy="install">Install</button><button class="tab" data-copy="call">Call</button><button class="tab" data-copy="tool">Agent tool</button></div>
+<pre id="copyBox"></pre><button class="btn ghost" id="copyBtn">Copy</button><span id="copyMsg" class="small"></span></section>
+
+<section id="limits" class="section"><h2>Honest privacy limits</h2>
+<div class="grid3"><div class="card"><h3>Hidden</h3><p>Individual amounts, sealed with confidential computation on BNB Chain testnet through the Zama track design.</p></div>
+<div class="card"><h3>Public</h3><p>Wallet addresses and payment timing. This is confidentiality, not full anonymity, and we say so on screen.</p></div>
+<div class="card"><h3>Before mainnet</h3><p>Security audit, legal review, scoped auditor access with revocation, and pilot businesses. This demo moves no real funds.</p></div></div>
+<p class="sub">Auditor default is total only. If fraud is suspected, the employer can grant deeper access for one person or one run, logged, then revoked. Private by default, investigable with permission.</p></section>
+</main>
+<footer>Sealed Treasury Agent · Built for private payroll and vendor payments · Testnet demo, pilot path open</footer>
+<script src="app.js"></script></body></html>
